@@ -57,6 +57,32 @@ app.registerExtension({
             }
         }
 
+        // Workflow restoration or another extension can change the widget
+        // after onConfigure. Validate again when building the API prompt.
+        const wrappedSeedWidgets = new WeakSet();
+
+        function installSeedSerializer(node) {
+            const seedWidget = getSeedWidget(node);
+            if (!seedWidget || wrappedSeedWidgets.has(seedWidget)) return;
+
+            const serializeValue = seedWidget.serializeValue;
+            seedWidget.serializeValue = async function (...args) {
+                ensureSeed(node);
+
+                const value = typeof serializeValue === "function"
+                    ? await serializeValue.apply(this, args)
+                    : this.value;
+
+                if (isValidSeed(value)) return String(value).trim();
+
+                // Never send an empty or invalid seed to the backend.
+                ensureSeed(node);
+                return String(seedWidget.value).trim();
+            };
+
+            wrappedSeedWidgets.add(seedWidget);
+        }
+
         function setDisplayedSeed(node, value) {
             const seedWidget = getSeedWidget(node);
             if (!seedWidget || value === undefined || value === null) return;
@@ -71,6 +97,7 @@ app.registerExtension({
 
             // A Smart Seed always owns a valid seed, even before its first run.
             ensureSeed(this);
+            installSeedSerializer(this);
 
             // Preserve the exact size used by the current committed version.
             this.setSize?.([250, 60]);
@@ -84,6 +111,7 @@ app.registerExtension({
             // onNodeCreated runs before workflow values are restored. Check
             // again afterwards so old workflows with an empty Seed are fixed.
             ensureSeed(this);
+            installSeedSerializer(this);
 
             return result;
         };
