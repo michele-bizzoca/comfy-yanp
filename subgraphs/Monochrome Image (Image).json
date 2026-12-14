@@ -1,0 +1,704 @@
+{
+  "nodes": [
+    {
+      "id": 3,
+      "type": "8e886c64-be1a-4a0b-aab9-df6f013384e2",
+      "pos": [
+        0,
+        0
+      ],
+      "size": [
+        270,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "color",
+          "type": "COMBO",
+          "widget": {
+            "name": "color"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "title": "Monochrome Image (Image)",
+      "properties": {
+        "Node name for S&R": "Monochrome Image (Image)",
+        "cnr_id": "comfy-yanp",
+        "category": "YANP/Utils",
+        "previewExposures": []
+      },
+      "widgets_values": [
+        "white"
+      ],
+      "widgets_values_named": {
+        "color": "white"
+      }
+    }
+  ],
+  "groups": [],
+  "reroutes": [],
+  "links": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "8e886c64-be1a-4a0b-aab9-df6f013384e2",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 2,
+          "lastLinkId": 5,
+          "lastRerouteId": 0
+        },
+        "revision": 1,
+        "config": {},
+        "name": "Monochrome Image (Image)",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            -220,
+            0,
+            140,
+            88
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            580,
+            0,
+            140,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "85ddb3c2-2bdc-43ef-9453-6a66c2564187",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              1
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          },
+          {
+            "id": "86c28e60-31a5-4fd2-8548-d4fd7724dc80",
+            "name": "color",
+            "type": "COMBO",
+            "linkIds": [
+              4
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "b5d5b9f4-2704-4b37-b5ef-be61581534b1",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              5
+            ],
+            "pos": [
+              0,
+              0
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "16b45f78-809b-405d-814d-6aaccb832b43",
+            "pos": [
+              0,
+              0
+            ],
+            "size": [
+              207.90780108597482,
+              92.17422191532296
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "label": "width",
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  2
+                ]
+              },
+              {
+                "label": "height",
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  3
+                ]
+              },
+              {
+                "label": "short",
+                "name": "INT",
+                "type": "INT",
+                "links": null
+              },
+              {
+                "label": "long",
+                "name": "INT_1",
+                "type": "INT",
+                "links": null
+              }
+            ],
+            "title": "Image Format",
+            "properties": {
+              "previewExposures": [],
+              "category": "YANP/Utils"
+            }
+          },
+          {
+            "id": 2,
+            "type": "yanp_background",
+            "pos": [
+              280,
+              0
+            ],
+            "size": [
+              227.6151595330739,
+              130
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "widget": {
+                  "name": "width"
+                },
+                "link": 2
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "widget": {
+                  "name": "height"
+                },
+                "link": 3
+              },
+              {
+                "localized_name": "color",
+                "name": "color",
+                "type": "COMBO",
+                "widget": {
+                  "name": "color"
+                },
+                "link": 4
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "links": [
+                  5
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "yanp_background"
+            },
+            "widgets_values": [
+              512,
+              512,
+              "white"
+            ],
+            "widgets_values_named": {
+              "width": 512,
+              "height": 512,
+              "color": "white"
+            },
+            "title": "Monochrome Image (Size)"
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 2,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 3,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 4,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 2,
+            "type": "COMBO"
+          },
+          {
+            "id": 5,
+            "origin_id": 2,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "IMAGE"
+          }
+        ],
+        "extra": {
+          "category": "YANP/Utils"
+        },
+        "description": "Creates a white, black or chess image matching the input image dimensions.",
+        "category": "YANP/Utils"
+      },
+      {
+        "id": "16b45f78-809b-405d-814d-6aaccb832b43",
+        "version": 1,
+        "state": {
+          "lastGroupId": 0,
+          "lastNodeId": 4,
+          "lastLinkId": 10,
+          "lastRerouteId": 0
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Image Format",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            1977.5882022895912,
+            1043.9049550666487,
+            128,
+            68
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2583.8826008064875,
+            1033.7444175573983,
+            128,
+            128
+          ]
+        },
+        "inputs": [
+          {
+            "id": "1ebc48cb-b542-422d-96d9-733c4afd1660",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              1
+            ],
+            "pos": [
+              2081.588202289591,
+              1067.9049550666487
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "befd0c0c-e4ca-4c8f-a00d-8fbfb36654cc",
+            "name": "width",
+            "type": "INT",
+            "linkIds": [
+              9
+            ],
+            "label": "width",
+            "pos": [
+              2607.8826008064875,
+              1057.7444175573983
+            ]
+          },
+          {
+            "id": "fb83fb81-382e-45c6-afec-7da1154828bd",
+            "name": "height",
+            "type": "INT",
+            "linkIds": [
+              10
+            ],
+            "label": "height",
+            "pos": [
+              2607.8826008064875,
+              1077.7444175573983
+            ]
+          },
+          {
+            "id": "2a7d5965-ac42-469a-8d7d-f424ddcec9f8",
+            "name": "INT",
+            "type": "INT",
+            "linkIds": [
+              2
+            ],
+            "label": "short",
+            "pos": [
+              2607.8826008064875,
+              1097.7444175573983
+            ]
+          },
+          {
+            "id": "20517175-9011-473d-ac9e-f516c29e374e",
+            "name": "INT_1",
+            "type": "INT",
+            "linkIds": [
+              8
+            ],
+            "label": "long",
+            "pos": [
+              2607.8826008064875,
+              1117.7444175573983
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 1,
+            "type": "GetImageSize",
+            "pos": [
+              2131.381059341781,
+              1007.3579692980215
+            ],
+            "size": [
+              171.15898169503544,
+              118.49611046446194
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 1
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  3,
+                  6,
+                  9
+                ]
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  4,
+                  7,
+                  10
+                ]
+              },
+              {
+                "localized_name": "batch_size",
+                "name": "batch_size",
+                "type": "INT",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GetImageSize"
+            }
+          },
+          {
+            "id": 2,
+            "type": "ComfyMathExpression",
+            "pos": [
+              2332.8929229269493,
+              949.6249723162678
+            ],
+            "size": [
+              210,
+              148
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 3
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 4
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  2
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "min(a,b)"
+            ],
+            "widgets_values_named": {
+              "expression": "min(a,b)"
+            }
+          },
+          {
+            "id": 4,
+            "type": "ComfyMathExpression",
+            "pos": [
+              2335.523727938227,
+              1143.1003602445783
+            ],
+            "size": [
+              210,
+              148
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 7
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  8
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "max(a,b)"
+            ],
+            "widgets_values_named": {
+              "expression": "max(a,b)"
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 1,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 1,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 2,
+            "origin_id": 2,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 3,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 2,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 4,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": 2,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 6,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": 4,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 7,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": 4,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 8,
+            "origin_id": 4,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 9,
+            "origin_id": 1,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 10,
+            "origin_id": 1,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "INT"
+          }
+        ],
+        "extra": {
+          "category": "YANP/Utils"
+        },
+        "category": "YANP/Utils"
+      }
+    ]
+  },
+  "id": "49860f25-fdaf-4a98-b126-42ac7e648ba8",
+  "revision": 1,
+  "last_node_id": 3,
+  "last_link_id": 0,
+  "version": 0.4,
+  "config": {},
+  "extra": {}
+}
