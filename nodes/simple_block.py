@@ -47,5 +47,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANPSimpleBlock": "Simple Block",
+    "YANPSimpleBlock": "Blocker",
 }
