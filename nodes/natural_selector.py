@@ -14,7 +14,7 @@ class NaturalSelector:
     RETURN_TYPES = ("INT",)
     RETURN_NAMES = ("value",)
     FUNCTION = "select"
-    CATEGORY = "YANP/Input"
+    CATEGORY = "YANP/Primitives"
 
     def select(self, value):
         return (float(value),)
@@ -25,5 +25,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANP_NaturalSelector": "Input - Natural",
+    "YANP_NaturalSelector": "Natural Number",
 }
