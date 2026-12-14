@@ -17,7 +17,7 @@ class StatefulMultiline:
     RETURN_TYPES = ("STRING",)
     RETURN_NAMES = ("text",)
     FUNCTION = "get_text"
-    CATEGORY = "YANP/Input"
+    CATEGORY = "YANP/Text"
 
     def get_text(self, Text=""):
         return (Text,)
