@@ -183,7 +183,7 @@
             ],
             "properties": {
               "previewExposures": [],
-              "category": "YANP/Other"
+              "category": "YANP/Images"
             },
             "widgets_values": [
               "4xHFA2k.pth",
@@ -450,7 +450,7 @@
             ],
             "properties": {
               "previewExposures": [],
-              "category": "YANP/Other"
+              "category": "YANP/Images"
             },
             "widgets_values": [
               "4xHFA2k.pth",
@@ -518,7 +518,7 @@
             ],
             "properties": {
               "previewExposures": [],
-              "category": "YANP/Other"
+              "category": "YANP/Images"
             }
           },
           {
@@ -1570,9 +1570,9 @@
         ],
         "extra": {
           "pixaromaGroups": [],
-          "category": "YANP/Other"
+          "category": "YANP/Images"
         },
-        "category": "YANP/Other"
+        "category": "YANP/Images"
       },
       {
         "id": "20061607-d488-41ec-a3ee-25da1e877a8a",
@@ -2482,9 +2482,9 @@
         ],
         "extra": {
           "pixaromaGroups": [],
-          "category": "YANP/Other"
+          "category": "YANP/Images"
         },
-        "category": "YANP/Other"
+        "category": "YANP/Images"
       },
       {
         "id": "279e0a4e-16b4-49d5-b286-56326bbc88a8",
@@ -2871,9 +2871,9 @@
           }
         ],
         "extra": {
-          "category": "YANP/Other"
+          "category": "YANP/Images"
         },
-        "category": "YANP/Other",
+        "category": "YANP/Images",
         "description": "Returns the image width, height, shortest side, and longest side in pixels."
       },
       {
@@ -3780,7 +3780,7 @@
             ],
             "properties": {
               "previewExposures": [],
-              "category": "YANP/Other"
+              "category": "YANP/Images"
             }
           },
           {
@@ -4465,9 +4465,9 @@
           }
         ],
         "extra": {
-          "category": "YANP/Other"
+          "category": "YANP/Images"
         },
-        "category": "YANP/Other",
+        "category": "YANP/Images",
         "description": "Returns the image width, height, shortest side, and longest side in pixels."
       }
     ]
