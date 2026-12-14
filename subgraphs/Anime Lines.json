@@ -1,0 +1,1662 @@
+{
+  "nodes": [
+    {
+      "id": 2207,
+      "type": "0c45427d-a14a-4aef-92d9-ef238a959d4f",
+      "pos": [
+        6670.902455995483,
+        1169.7361826228898
+      ],
+      "size": [
+        277.4232696202839,
+        85.83685299509852
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "label": "expand",
+          "name": "value",
+          "type": "INT",
+          "widget": {
+            "name": "value"
+          },
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "label": "mask",
+          "name": "MASK",
+          "type": "MASK",
+          "links": []
+        }
+      ],
+      "title": "Anime Lines",
+      "properties": {
+        "previewExposures": [],
+        "category": "YANP/Images"
+      },
+      "widgets_values": [
+        0
+      ],
+      "widgets_values_named": {
+        "value": 0
+      }
+    }
+  ],
+  "groups": [],
+  "reroutes": [],
+  "links": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "0c45427d-a14a-4aef-92d9-ef238a959d4f",
+        "version": 1,
+        "state": {
+          "lastGroupId": 130,
+          "lastNodeId": 2367,
+          "lastLinkId": 7176,
+          "lastRerouteId": 7
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Anime Lines",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            1557.3461405849039,
+            975.310111907264,
+            128,
+            88
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            4770.314259461002,
+            1028.8198022004653,
+            128,
+            68
+          ]
+        },
+        "inputs": [
+          {
+            "id": "205cd49e-6062-4604-8924-2b4018e81603",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              33,
+              34,
+              6870
+            ],
+            "pos": [
+              1661.3461405849039,
+              999.310111907264
+            ]
+          },
+          {
+            "id": "24935c46-d9dd-4b5e-b7d4-361371b2f219",
+            "name": "value",
+            "type": "INT",
+            "linkIds": [
+              6963
+            ],
+            "label": "expand",
+            "pos": [
+              1661.3461405849039,
+              1019.310111907264
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "b68a3c04-9714-4b36-b929-ef5bd2555189",
+            "name": "MASK",
+            "type": "MASK",
+            "linkIds": [
+              7039
+            ],
+            "label": "mask",
+            "pos": [
+              4794.314259461002,
+              1052.8198022004653
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 21,
+            "type": "AIO_Preprocessor",
+            "pos": [
+              2013.244599424836,
+              962.1164683321815
+            ],
+            "size": [
+              268.060635653409,
+              83.45452325994324
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 33
+              },
+              {
+                "localized_name": "preprocessor",
+                "name": "preprocessor",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "preprocessor"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "resolution",
+                "name": "resolution",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "resolution"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  6921
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "AIO_Preprocessor"
+            },
+            "widgets_values": [
+              "Manga2Anime_LineArt_Preprocessor",
+              1024
+            ],
+            "widgets_values_named": {
+              "preprocessor": "Manga2Anime_LineArt_Preprocessor",
+              "resolution": 1024
+            }
+          },
+          {
+            "id": 22,
+            "type": "ImageToMask",
+            "pos": [
+              2323.950464747389,
+              1110.889322715348
+            ],
+            "size": [
+              272.50241830302366,
+              82.39857845448319
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 6922
+              },
+              {
+                "localized_name": "channel",
+                "name": "channel",
+                "type": "COMBO",
+                "widget": {
+                  "name": "channel"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  28
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ImageToMask"
+            },
+            "widgets_values": [
+              "green"
+            ],
+            "widgets_values_named": {
+              "channel": "green"
+            }
+          },
+          {
+            "id": 23,
+            "type": "PiDiNetPreprocessor",
+            "pos": [
+              2009.9087319836028,
+              1110.0677932069025
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 34
+              },
+              {
+                "localized_name": "safe",
+                "name": "safe",
+                "shape": 7,
+                "type": "COMBO",
+                "widget": {
+                  "name": "safe"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "resolution",
+                "name": "resolution",
+                "shape": 7,
+                "type": "INT",
+                "widget": {
+                  "name": "resolution"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "IMAGE",
+                "name": "IMAGE",
+                "type": "IMAGE",
+                "links": [
+                  6922
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "PiDiNetPreprocessor"
+            },
+            "widgets_values": [
+              "disable",
+              1024
+            ],
+            "widgets_values_named": {
+              "safe": "disable",
+              "resolution": 1024
+            }
+          },
+          {
+            "id": 24,
+            "type": "GrowMask",
+            "pos": [
+              2640.7060074084684,
+              1109.5004302395394
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "link": 28
+              },
+              {
+                "localized_name": "expand",
+                "name": "expand",
+                "type": "INT",
+                "widget": {
+                  "name": "expand"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "tapered_corners",
+                "name": "tapered_corners",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tapered_corners"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  37
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GrowMask"
+            },
+            "widgets_values": [
+              -4,
+              true
+            ],
+            "widgets_values_named": {
+              "expand": -4,
+              "tapered_corners": true
+            }
+          },
+          {
+            "id": 25,
+            "type": "ImageToMask",
+            "pos": [
+              2326.0820766162315,
+              964.1306688847042
+            ],
+            "size": [
+              277.757568359375,
+              83.69696599786926
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 6921
+              },
+              {
+                "localized_name": "channel",
+                "name": "channel",
+                "type": "COMBO",
+                "widget": {
+                  "name": "channel"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  133
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ImageToMask"
+            },
+            "widgets_values": [
+              "green"
+            ],
+            "widgets_values_named": {
+              "channel": "green"
+            }
+          },
+          {
+            "id": 29,
+            "type": "MaskComposite",
+            "pos": [
+              3006.0522960902126,
+              1055.914591028325
+            ],
+            "size": [
+              210,
+              126
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "destination",
+                "name": "destination",
+                "type": "MASK",
+                "link": 181
+              },
+              {
+                "localized_name": "source",
+                "name": "source",
+                "type": "MASK",
+                "link": 37
+              },
+              {
+                "localized_name": "x",
+                "name": "x",
+                "type": "INT",
+                "widget": {
+                  "name": "x"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "y",
+                "name": "y",
+                "type": "INT",
+                "widget": {
+                  "name": "y"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "operation",
+                "name": "operation",
+                "type": "COMBO",
+                "widget": {
+                  "name": "operation"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  168,
+                  184
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MaskComposite"
+            },
+            "widgets_values": [
+              0,
+              0,
+              "add"
+            ],
+            "widgets_values_named": {
+              "x": 0,
+              "y": 0,
+              "operation": "add"
+            }
+          },
+          {
+            "id": 152,
+            "type": "GrowMask",
+            "pos": [
+              2639.6206748665413,
+              962.441289223692
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 6,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "link": 133
+              },
+              {
+                "localized_name": "expand",
+                "name": "expand",
+                "type": "INT",
+                "widget": {
+                  "name": "expand"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "tapered_corners",
+                "name": "tapered_corners",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tapered_corners"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  181
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GrowMask"
+            },
+            "widgets_values": [
+              0,
+              true
+            ],
+            "widgets_values_named": {
+              "expand": 0,
+              "tapered_corners": true
+            }
+          },
+          {
+            "id": 167,
+            "type": "GrowMask",
+            "pos": [
+              3617.764957229374,
+              1102.9674447160564
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 7,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "link": 177
+              },
+              {
+                "localized_name": "expand",
+                "name": "expand",
+                "type": "INT",
+                "widget": {
+                  "name": "expand"
+                },
+                "link": 186
+              },
+              {
+                "localized_name": "tapered_corners",
+                "name": "tapered_corners",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tapered_corners"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  167
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GrowMask"
+            },
+            "widgets_values": [
+              5,
+              true
+            ],
+            "widgets_values_named": {
+              "expand": 5,
+              "tapered_corners": true
+            }
+          },
+          {
+            "id": 168,
+            "type": "GrowMask",
+            "pos": [
+              3291.0970680653763,
+              1103.8220402093648
+            ],
+            "size": [
+              270,
+              82
+            ],
+            "flags": {},
+            "order": 8,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "mask",
+                "name": "mask",
+                "type": "MASK",
+                "link": 168
+              },
+              {
+                "localized_name": "expand",
+                "name": "expand",
+                "type": "INT",
+                "widget": {
+                  "name": "expand"
+                },
+                "link": 179
+              },
+              {
+                "localized_name": "tapered_corners",
+                "name": "tapered_corners",
+                "type": "BOOLEAN",
+                "widget": {
+                  "name": "tapered_corners"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  177
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GrowMask"
+            },
+            "widgets_values": [
+              -5,
+              true
+            ],
+            "widgets_values_named": {
+              "expand": -5,
+              "tapered_corners": true
+            }
+          },
+          {
+            "id": 169,
+            "type": "MaskComposite",
+            "pos": [
+              3960.0815393620665,
+              1022.7884662540953
+            ],
+            "size": [
+              270,
+              126
+            ],
+            "flags": {},
+            "order": 9,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "destination",
+                "name": "destination",
+                "type": "MASK",
+                "link": 184
+              },
+              {
+                "localized_name": "source",
+                "name": "source",
+                "type": "MASK",
+                "link": 167
+              },
+              {
+                "localized_name": "x",
+                "name": "x",
+                "type": "INT",
+                "widget": {
+                  "name": "x"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "y",
+                "name": "y",
+                "type": "INT",
+                "widget": {
+                  "name": "y"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "operation",
+                "name": "operation",
+                "type": "COMBO",
+                "widget": {
+                  "name": "operation"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "MASK",
+                "name": "MASK",
+                "type": "MASK",
+                "links": [
+                  6944
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "MaskComposite"
+            },
+            "widgets_values": [
+              0,
+              0,
+              "subtract"
+            ],
+            "widgets_values_named": {
+              "x": 0,
+              "y": 0,
+              "operation": "subtract"
+            }
+          },
+          {
+            "id": 171,
+            "type": "ComfyMathExpression",
+            "pos": [
+              3312.1673746230463,
+              930.7070344619045
+            ],
+            "size": [
+              210,
+              128
+            ],
+            "flags": {},
+            "order": 10,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6964
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  179
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": null
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "-(a + 1)"
+            ],
+            "widgets_values_named": {
+              "expression": "-(a + 1)"
+            }
+          },
+          {
+            "id": 174,
+            "type": "ComfyMathExpression",
+            "pos": [
+              3644.317008751809,
+              920.8634596813819
+            ],
+            "size": [
+              210,
+              128
+            ],
+            "flags": {},
+            "order": 11,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6965
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  186
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "a + 1"
+            ],
+            "widgets_values_named": {
+              "expression": "a + 1"
+            }
+          },
+          {
+            "id": 2212,
+            "type": "83714eb4-f930-4fd7-b3e6-945a746adaeb",
+            "pos": [
+              1770.9679241454849,
+              961.6909861408699
+            ],
+            "size": [
+              207.90780108597482,
+              92.17422191532296
+            ],
+            "flags": {},
+            "order": 12,
+            "mode": 0,
+            "inputs": [
+              {
+                "name": "image",
+                "type": "IMAGE",
+                "link": 6870
+              }
+            ],
+            "outputs": [
+              {
+                "label": "width",
+                "name": "width",
+                "type": "INT",
+                "links": []
+              },
+              {
+                "label": "height",
+                "name": "height",
+                "type": "INT",
+                "links": []
+              },
+              {
+                "label": "short",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  6946
+                ]
+              },
+              {
+                "label": "long",
+                "name": "INT_1",
+                "type": "INT",
+                "links": []
+              }
+            ],
+            "properties": {
+              "previewExposures": [],
+              "category": "YANP/Other"
+            }
+          },
+          {
+            "id": 2246,
+            "type": "ResizeImageMaskNode",
+            "pos": [
+              4292.324644993588,
+              1026.6155122542875
+            ],
+            "size": [
+              270,
+              106
+            ],
+            "flags": {},
+            "order": 13,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "input",
+                "name": "input",
+                "type": "IMAGE,MASK",
+                "link": 6944
+              },
+              {
+                "localized_name": "resize_type",
+                "name": "resize_type",
+                "type": "COMFY_DYNAMICCOMBO_V3",
+                "widget": {
+                  "name": "resize_type"
+                },
+                "link": null
+              },
+              {
+                "localized_name": "shorter_size",
+                "name": "resize_type.shorter_size",
+                "type": "INT",
+                "widget": {
+                  "name": "resize_type.shorter_size"
+                },
+                "link": 6946
+              },
+              {
+                "localized_name": "scale_method",
+                "name": "scale_method",
+                "type": "COMBO",
+                "widget": {
+                  "name": "scale_method"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "resized",
+                "name": "resized",
+                "type": "MASK",
+                "links": [
+                  7039
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ResizeImageMaskNode"
+            },
+            "widgets_values": [
+              "scale shorter dimension",
+              1024,
+              "area"
+            ],
+            "widgets_values_named": {
+              "resize_type": "scale shorter dimension",
+              "resize_type.shorter_size": 1024,
+              "scale_method": "area"
+            }
+          },
+          {
+            "id": 2254,
+            "type": "YANP_NaturalSelector",
+            "pos": [
+              1772.2538310531595,
+              1121.4292500289732
+            ],
+            "size": [
+              210,
+              63.67892791748045
+            ],
+            "flags": {},
+            "order": 14,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "INT",
+                "widget": {
+                  "name": "value"
+                },
+                "link": 6963
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "INT",
+                "links": [
+                  6964,
+                  6965
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "YANP_NaturalSelector"
+            },
+            "widgets_values": [
+              1
+            ],
+            "widgets_values_named": {
+              "value": 1
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 28,
+            "origin_id": 22,
+            "origin_slot": 0,
+            "target_id": 24,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 33,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 21,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 34,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 23,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 37,
+            "origin_id": 24,
+            "origin_slot": 0,
+            "target_id": 29,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 133,
+            "origin_id": 25,
+            "origin_slot": 0,
+            "target_id": 152,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 167,
+            "origin_id": 167,
+            "origin_slot": 0,
+            "target_id": 169,
+            "target_slot": 1,
+            "type": "MASK"
+          },
+          {
+            "id": 168,
+            "origin_id": 29,
+            "origin_slot": 0,
+            "target_id": 168,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 177,
+            "origin_id": 168,
+            "origin_slot": 0,
+            "target_id": 167,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 179,
+            "origin_id": 171,
+            "origin_slot": 1,
+            "target_id": 168,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 181,
+            "origin_id": 152,
+            "origin_slot": 0,
+            "target_id": 29,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 184,
+            "origin_id": 29,
+            "origin_slot": 0,
+            "target_id": 169,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 186,
+            "origin_id": 174,
+            "origin_slot": 1,
+            "target_id": 167,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 6870,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2212,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 6921,
+            "origin_id": 21,
+            "origin_slot": 0,
+            "target_id": 25,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 6922,
+            "origin_id": 23,
+            "origin_slot": 0,
+            "target_id": 22,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 6963,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2254,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 7039,
+            "origin_id": 2246,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 6964,
+            "origin_id": 2254,
+            "origin_slot": 0,
+            "target_id": 171,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 6965,
+            "origin_id": 2254,
+            "origin_slot": 0,
+            "target_id": 174,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 6944,
+            "origin_id": 169,
+            "origin_slot": 0,
+            "target_id": 2246,
+            "target_slot": 0,
+            "type": "MASK"
+          },
+          {
+            "id": 6946,
+            "origin_id": 2212,
+            "origin_slot": 2,
+            "target_id": 2246,
+            "target_slot": 2,
+            "type": "INT"
+          }
+        ],
+        "extra": {
+          "category": "YANP/Images"
+        },
+        "category": "YANP/Images",
+        "description": "Extracts anime line masks using Manga2Anime line art and PiDiNet preprocessing, with adjustable expansion and resizing to the input image dimensions."
+      },
+      {
+        "id": "83714eb4-f930-4fd7-b3e6-945a746adaeb",
+        "version": 1,
+        "state": {
+          "lastGroupId": 130,
+          "lastNodeId": 2367,
+          "lastLinkId": 7176,
+          "lastRerouteId": 7
+        },
+        "revision": 0,
+        "config": {},
+        "name": "Image Format",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            1977.5882022895912,
+            1043.9049550666487,
+            128,
+            68
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            2583.8826008064875,
+            1033.7444175573983,
+            128,
+            128
+          ]
+        },
+        "inputs": [
+          {
+            "id": "1ebc48cb-b542-422d-96d9-733c4afd1660",
+            "name": "image",
+            "type": "IMAGE",
+            "linkIds": [
+              6861
+            ],
+            "pos": [
+              2081.588202289591,
+              1067.9049550666487
+            ]
+          }
+        ],
+        "outputs": [
+          {
+            "id": "befd0c0c-e4ca-4c8f-a00d-8fbfb36654cc",
+            "name": "width",
+            "type": "INT",
+            "linkIds": [
+              6868
+            ],
+            "label": "width",
+            "pos": [
+              2607.8826008064875,
+              1057.7444175573983
+            ]
+          },
+          {
+            "id": "fb83fb81-382e-45c6-afec-7da1154828bd",
+            "name": "height",
+            "type": "INT",
+            "linkIds": [
+              6869
+            ],
+            "label": "height",
+            "pos": [
+              2607.8826008064875,
+              1077.7444175573983
+            ]
+          },
+          {
+            "id": "2a7d5965-ac42-469a-8d7d-f424ddcec9f8",
+            "name": "INT",
+            "type": "INT",
+            "linkIds": [
+              6862
+            ],
+            "label": "short",
+            "pos": [
+              2607.8826008064875,
+              1097.7444175573983
+            ]
+          },
+          {
+            "id": "20517175-9011-473d-ac9e-f516c29e374e",
+            "name": "INT_1",
+            "type": "INT",
+            "linkIds": [
+              6867
+            ],
+            "label": "long",
+            "pos": [
+              2607.8826008064875,
+              1117.7444175573983
+            ]
+          }
+        ],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 2209,
+            "type": "GetImageSize",
+            "pos": [
+              2131.381059341781,
+              1007.3579692980215
+            ],
+            "size": [
+              171.15898169503544,
+              118.49611046446194
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "link": 6861
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  6863,
+                  6865,
+                  6868
+                ]
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  6864,
+                  6866,
+                  6869
+                ]
+              },
+              {
+                "localized_name": "batch_size",
+                "name": "batch_size",
+                "type": "INT",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "GetImageSize"
+            }
+          },
+          {
+            "id": 2210,
+            "type": "ComfyMathExpression",
+            "pos": [
+              2332.8929229269493,
+              949.6249723162678
+            ],
+            "size": [
+              210,
+              148
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6863
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6864
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  6862
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "min(a,b)"
+            ],
+            "widgets_values_named": {
+              "expression": "min(a,b)"
+            }
+          },
+          {
+            "id": 2211,
+            "type": "ComfyMathExpression",
+            "pos": [
+              2335.523727938227,
+              1143.1003602445783
+            ],
+            "size": [
+              210,
+              148
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6865
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 6866
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": []
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": [
+                  6867
+                ]
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "max(a,b)"
+            ],
+            "widgets_values_named": {
+              "expression": "max(a,b)"
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 6861,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2209,
+            "target_slot": 0,
+            "type": "IMAGE"
+          },
+          {
+            "id": 6862,
+            "origin_id": 2210,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 6867,
+            "origin_id": 2211,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 6868,
+            "origin_id": 2209,
+            "origin_slot": 0,
+            "target_id": -20,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 6869,
+            "origin_id": 2209,
+            "origin_slot": 1,
+            "target_id": -20,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 6863,
+            "origin_id": 2209,
+            "origin_slot": 0,
+            "target_id": 2210,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 6864,
+            "origin_id": 2209,
+            "origin_slot": 1,
+            "target_id": 2210,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 6865,
+            "origin_id": 2209,
+            "origin_slot": 0,
+            "target_id": 2211,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 6866,
+            "origin_id": 2209,
+            "origin_slot": 1,
+            "target_id": 2211,
+            "target_slot": 1,
+            "type": "INT"
+          }
+        ],
+        "extra": {
+          "category": "YANP/Other"
+        },
+        "category": "YANP/Other",
+        "description": "Returns the image width, height, shortest side, and longest side in pixels."
+      }
+    ]
+  },
+  "id": "0c45427d-a14a-4aef-92d9-ef238a959d4f",
+  "revision": 0,
+  "last_node_id": 2207,
+  "last_link_id": 0,
+  "version": 0.4,
+  "config": {},
+  "extra": {}
+}
