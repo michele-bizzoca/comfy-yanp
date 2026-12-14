@@ -15,3 +15,10 @@ PublisherId = ""
 DisplayName = "Yet Another Node Package"
 Icon = "icon.png"
 requires-comfyui = ">=0.21.0"
+
+# TESTED WITH
+#
+# Comfy UI Controlnet Aux --> c2655d2970d810d8a3d71deed204cdf416b66132
+# Comfy UI Inpaint Nodes  --> 5b7681746fe19e563113d27366ba85236bc1ba5b
+# Comfy UI Image Filters  --> d507c033dabe7113a4c64e4dbc384f3c8679af8e
+# Comfy UI MPI Nodes      --> 56e3a0caea08a4781e7071bd9c91b407a3caade0
