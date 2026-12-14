@@ -52,7 +52,6 @@ Some nodes rely on the following extensions:
 | ComfyUI ControlNet Aux | Anime Lines, Anime Fills |
 | ComfyUI Inpaint Nodes | Anime Fills |
 | ComfyUI Image Filters | Anime Fills |
-| ComfyUI MPI Nodes | Anime Fills |
 
 ## Tested revisions
 
@@ -63,7 +62,6 @@ For reproducibility, the reference Git commits of the external dependencies are:
 | ControlNet Aux | `c2655d2970d810d8a3d71deed204cdf416b66132` |
 | Inpaint Nodes | `5b7681746fe19e563113d27366ba85236bc1ba5b` |
 | Image Filters | `d507c033dabe7113a4c64e4dbc384f3c8679af8e` |
-| MPI Nodes | `56e3a0caea08a4781e7071bd9c91b407a3caade0` |
 
 ## Project status
 
