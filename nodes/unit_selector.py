@@ -14,7 +14,7 @@ class UnitSelector:
     RETURN_TYPES = ("FLOAT",)
     RETURN_NAMES = ("value",)
     FUNCTION = "select"
-    CATEGORY = "YANP/Input"
+    CATEGORY = "YANP/Primitives"
 
     def select(self, value):
         return (float(value),)
@@ -25,5 +25,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANP_UnitSelector": "Input - Unit",
+    "YANP_UnitSelector": "Unity Interval",
 }
