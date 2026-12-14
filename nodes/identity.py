@@ -14,7 +14,7 @@ class YANPIdentity:
     RETURN_TYPES = (ANY,)
     RETURN_NAMES = ("output",)
     FUNCTION = "passthrough"
-    CATEGORY = "YANP/Other"
+    CATEGORY = "YANP/Primitives"
 
     @classmethod
     def VALIDATE_INPUTS(cls, **kwargs):
