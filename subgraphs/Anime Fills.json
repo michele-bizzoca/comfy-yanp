@@ -33,7 +33,7 @@
       "title": "Anime Fills",
       "properties": {
         "previewExposures": [],
-        "category": "YANP/Images"
+        "category": "YANP/Anime"
       }
     }
   ],
@@ -657,9 +657,9 @@
           }
         ],
         "extra": {
-          "category": "YANP/Images"
+          "category": "YANP/Anime"
         },
-        "category": "YANP/Images",
+        "category": "YANP/Anime",
         "description": "Extracts flat anime color regions by detecting and filling line masks, then applying median filtering and image scaling."
       },
       {
