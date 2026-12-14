@@ -1,6 +1,6 @@
 class UpScalerScale:
     DESCRIPTION = "Returns the integer scaling factor of an upscale model, or 4 if unavailable."
-    CATEGORY = "YANP/Images"
+    CATEGORY = "YANP/Other"
     FUNCTION = "get_scale"
     RETURN_TYPES = ("INT",)
     RETURN_NAMES = ("scale",)
