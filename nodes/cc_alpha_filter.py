@@ -51,7 +51,7 @@ class CCAlphaFilter:
     RETURN_TYPES = ("MASK",)
     RETURN_NAMES = ("mask",)
     FUNCTION = "run"
-    CATEGORY = "YANP/Utils"
+    CATEGORY = "YANP/Images"
 
     @classmethod
     def INPUT_TYPES(cls):
