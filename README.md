@@ -39,8 +39,7 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 | **Anime Fills** | Extract flat color regions by removing line art. |
 | **Background (Image)** | Generate a background matching an input image. |
 | **Image Format** | Retrieve image dimensions and edge lengths. |
-| **Smart Scale (Float)** | Resize by scale factor or megapixel count, with optional AI upscaling. |
-| **Smart Scale (Int)** | Resize to a target edge length, with optional AI upscaling. |
+| **Smart Scale** | Resize by scale factor, megapixel count or target edge length, with optional AI upscaling. |
 | **Apply Contour Mask** | Overlay masked regions with a selected color. |
 | **Apply Foreground Mask** | Composite a foreground onto a selected background. |
 
@@ -53,7 +52,7 @@ Some nodes rely on the following extensions:
 | ComfyUI ControlNet Aux | Anime Lines, Anime Fills |
 | ComfyUI Inpaint Nodes | Anime Fills |
 | ComfyUI Image Filters | Anime Fills |
-| ComfyUI MPI Nodes | Smart Scale (Float), Smart Scale (Int) |
+| ComfyUI MPI Nodes | Anime Fills |
 
 ## Tested revisions
 
