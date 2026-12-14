@@ -28,7 +28,7 @@ class MemoryLatch:
     RETURN_TYPES = (ANY,)
     RETURN_NAMES = ("output",)
     FUNCTION = "latch"
-    CATEGORY = "Comfy YANP/Circuits"
+    CATEGORY = "YANP/Circuits"
 
     @classmethod
     def VALIDATE_INPUTS(cls, **kwargs):

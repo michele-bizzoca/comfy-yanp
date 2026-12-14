@@ -2,7 +2,7 @@ import torch
 
 
 class Background:
-    CATEGORY = "Comfy YANP/Images"
+    CATEGORY = "YANP/Images"
     FUNCTION = "run"
     RETURN_TYPES = ("IMAGE",)
     RETURN_NAMES = ("image",)

@@ -4,7 +4,7 @@ import comfy.samplers
 
 
 class SchedulerSelector:
-    CATEGORY = "Comfy YANP/Input"
+    CATEGORY = "YANP/Input"
     FUNCTION = "select"
     RETURN_TYPES = (comfy.samplers.KSampler.SCHEDULERS,)
     RETURN_NAMES = ("scheduler",)

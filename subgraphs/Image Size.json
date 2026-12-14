@@ -48,7 +48,7 @@
           "links": null
         }
       ],
-      "title": "Size",
+      "title": "Image Size",
       "properties": {
         "previewExposures": [],
         "category": "YANP/Utils"
@@ -79,7 +79,7 @@
         },
         "revision": 0,
         "config": {},
-        "name": "Size",
+        "name": "Image Size",
         "inputNode": {
           "id": -10,
           "bounding": [

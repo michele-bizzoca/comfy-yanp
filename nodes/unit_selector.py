@@ -13,7 +13,7 @@ class UnitSelector:
     RETURN_TYPES = ("FLOAT",)
     RETURN_NAMES = ("value",)
     FUNCTION = "select"
-    CATEGORY = "Comfy YANP/Input"
+    CATEGORY = "YANP/Input"
 
     def select(self, value):
         return (float(value),)

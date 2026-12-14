@@ -77,7 +77,7 @@
       ],
       "properties": {
         "previewExposures": [],
-        "category": "Comfy YANP/Utils"
+        "category": "YANP/Utils"
       },
       "widgets_values": [
         "4xHFA2k.pth",
@@ -1008,9 +1008,9 @@
         ],
         "extra": {
           "pixaromaGroups": [],
-          "category": "Comfy YANP/Utils"
+          "category": "YANP/Utils"
         },
-        "category": "Comfy YANP/Utils"
+        "category": "YANP/Utils"
       }
     ]
   }

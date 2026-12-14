@@ -1,5 +1,5 @@
 class AutoCrop:
-    CATEGORY = "Comfy YANP/Masks"
+    CATEGORY = "YANP/Masks"
     FUNCTION = "run"
     RETURN_TYPES = ("IMAGE", "MASK")
     RETURN_NAMES = ("image", "mask")

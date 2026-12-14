@@ -8,7 +8,7 @@ class MaskGrow:
     RETURN_TYPES = ("MASK",)
     RETURN_NAMES = ("mask",)
     FUNCTION = "run"
-    CATEGORY = "Comfy YANP/Masks"
+    CATEGORY = "YANP/Masks"
 
     @classmethod
     def INPUT_TYPES(cls):

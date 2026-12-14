@@ -19,7 +19,7 @@ class YANPMultiplex:
     RETURN_TYPES = ("*",)
     RETURN_NAMES = ("output",)
     FUNCTION = "multiplex"
-    CATEGORY = "Comfy YANP/Circuits"
+    CATEGORY = "YANP/Circuits"
 
     @classmethod
     def VALIDATE_INPUTS(cls, input_types):
