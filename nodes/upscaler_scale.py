@@ -20,4 +20,4 @@ class UpScalerScale:
 
 
 NODE_CLASS_MAPPINGS = {"YANP_UpScalerScale": UpScalerScale}
-NODE_DISPLAY_NAME_MAPPINGS = {"YANP_UpScalerScale": "UpScaler Scale"}
+NODE_DISPLAY_NAME_MAPPINGS = {"YANP_UpScalerScale": "Upscaler Scale"}

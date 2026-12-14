@@ -23,13 +23,13 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 
 | Category | Nodes |
 |---|---|
-| **Primitives** | Assert, Identity, Natural Number, Unit Interval, Sampler, Scheduler |
+| **Primitives** | Assert, Identity, Natural Number, Non-Negative Real Number, Unit Interval, Sampler, Scheduler |
 | **Circuits** | Blocker, Latch, Multiplexer, Switch |
 | **Images** | Background (Size), CC Alpha Filter |
 | **Masks** | Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
 | **Loaders** | Embedding Loader, LoRA Loader |
 | **Text** | Concat Strings |
-| **Other** | Smart Seed, Stateful Multiline, UpScaler Scale |
+| **Other** | Smart Seed, Stateful Multiline, Upscaler Scale |
 
 ## Subgraphs
 
