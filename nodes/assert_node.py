@@ -18,7 +18,7 @@ class Assert:
     RETURN_TYPES = ()
     FUNCTION = "assert_condition"
     OUTPUT_NODE = True
-    CATEGORY = "YANP/Other"
+    CATEGORY = "YANP/Primitives"
 
     def assert_condition(self, condition, message):
         if not condition:
