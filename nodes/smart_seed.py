@@ -28,7 +28,7 @@ class SmartSeed:
     RETURN_TYPES = ("INT",)
     RETURN_NAMES = ("seed",)
     FUNCTION = "generate"
-    CATEGORY = "YANP/Utils"
+    CATEGORY = "YANP/Other"
 
     # Keep the node active even if its output is not connected, so a newly
     # generated random seed can always be sent back to the visible Seed field.
