@@ -59,5 +59,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANPMemoryLatch": "Simple Latch",
+    "YANPMemoryLatch": "Latch",
 }
