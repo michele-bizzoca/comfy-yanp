@@ -40,7 +40,7 @@
       "properties": {
         "Node name for S&R": "Background (Image)",
         "cnr_id": "comfy-yanp",
-        "category": "YANP/Utils",
+        "category": "YANP/Other",
         "previewExposures": []
       },
       "widgets_values": [
@@ -182,7 +182,7 @@
             "title": "Image Format",
             "properties": {
               "previewExposures": [],
-              "category": "YANP/Utils"
+              "category": "YANP/Other"
             }
           },
           {
@@ -298,10 +298,10 @@
           }
         ],
         "extra": {
-          "category": "YANP/Utils"
+          "category": "YANP/Other"
         },
         "description": "Creates a white, black, or gray checkerboard RGB background matching the input image dimensions. Chess uses 32 cells along the short side when resolution permits.",
-        "category": "YANP/Utils"
+        "category": "YANP/Other"
       },
       {
         "id": "16b45f78-809b-405d-814d-6aaccb832b43",
@@ -688,9 +688,9 @@
           }
         ],
         "extra": {
-          "category": "YANP/Utils"
+          "category": "YANP/Other"
         },
-        "category": "YANP/Utils",
+        "category": "YANP/Other",
         "description": "Returns the image width, height, shortest side, and longest side in pixels."
       }
     ]
