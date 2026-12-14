@@ -25,7 +25,7 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 |---|---|
 | **Primitives** | Assert, Identity, Natural Number, Non-Negative Real Number, Unit Interval, Sampler, Scheduler |
 | **Circuits** | Blocker, Latch, Multiplexer, Switch |
-| **Images** | Background (Size), CC Alpha Filter |
+| **Images** | Monochrome Image, CC Alpha Filter |
 | **Masks** | Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
 | **Loaders** | Embedding Loader, LoRA Loader |
 | **Text** | Concat Strings |
@@ -37,7 +37,6 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 |---|---|
 | **Anime Lines** | Extract anime line masks with adjustable expansion. |
 | **Anime Fills** | Extract flat color regions by removing line art. |
-| **Background (Image)** | Generate a background matching an input image. |
 | **Image Format** | Retrieve image dimensions and edge lengths. |
 | **Smart Scale** | Resize by scale factor, megapixel count or target edge length, with optional AI upscaling. |
 | **Apply Contour Mask** | Overlay masked regions with a selected color. |

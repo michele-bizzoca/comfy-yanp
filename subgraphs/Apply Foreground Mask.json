@@ -302,19 +302,22 @@
                 "localized_name": "width",
                 "name": "width",
                 "type": "INT",
-                "widget": {
-                  "name": "width"
-                },
-                "link": 3
+                "link": 3,
+                "shape": 7
               },
               {
                 "localized_name": "height",
                 "name": "height",
                 "type": "INT",
-                "widget": {
-                  "name": "height"
-                },
-                "link": 4
+                "link": 4,
+                "shape": 7
+              },
+              {
+                "localized_name": "image",
+                "name": "image",
+                "type": "IMAGE",
+                "shape": 7,
+                "link": null
               },
               {
                 "localized_name": "color",
@@ -340,13 +343,9 @@
               "Node name for S&R": "yanp_background"
             },
             "widgets_values": [
-              512,
-              512,
               "white"
             ],
             "widgets_values_named": {
-              "width": 512,
-              "height": 512,
               "color": "white"
             }
           }
@@ -414,7 +413,7 @@
             "origin_id": -10,
             "origin_slot": 2,
             "target_id": 4,
-            "target_slot": 2,
+            "target_slot": 3,
             "type": "COMBO"
           }
         ],
