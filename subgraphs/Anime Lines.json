@@ -41,7 +41,7 @@
       "title": "Anime Lines",
       "properties": {
         "previewExposures": [],
-        "category": "YANP/Images"
+        "category": "YANP/Anime"
       },
       "widgets_values": [
         0
@@ -1255,9 +1255,9 @@
           }
         ],
         "extra": {
-          "category": "YANP/Images"
+          "category": "YANP/Anime"
         },
-        "category": "YANP/Images",
+        "category": "YANP/Anime",
         "description": "Extracts anime line masks using Manga2Anime line art and PiDiNet preprocessing, with adjustable expansion and resizing to the input image dimensions."
       },
       {
