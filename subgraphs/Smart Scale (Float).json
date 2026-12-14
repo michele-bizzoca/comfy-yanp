@@ -85,14 +85,14 @@
         "category": "YANP/Images"
       },
       "widgets_values": [
-        "4xHFA2k.pth",
+        "",
         "bicubic",
         true,
         "factor",
         0
       ],
       "widgets_values_named": {
-        "model_name": "4xHFA2k.pth",
+        "model_name": "",
         "upscale_method": "bicubic",
         "value": true,
         "choice": "factor",
@@ -326,10 +326,10 @@
               "Node name for S&R": "upscale_model"
             },
             "widgets_values": [
-              "4xHFA2k.pth"
+              ""
             ],
             "widgets_values_named": {
-              "model_name": "4xHFA2k.pth"
+              "model_name": ""
             }
           },
           {

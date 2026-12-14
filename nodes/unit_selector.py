@@ -25,5 +25,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANP_UnitSelector": "Unity Interval",
+    "YANP_UnitSelector": "Unit Interval",
 }

@@ -80,14 +80,14 @@
         "category": "YANP/Images"
       },
       "widgets_values": [
-        "4xHFA2k.pth",
+        "",
         "bicubic",
         false,
         "short",
         1024
       ],
       "widgets_values_named": {
-        "model_name": "4xHFA2k.pth",
+        "model_name": "",
         "upscale_method": "bicubic",
         "value": false,
         "choice_1": "short",
@@ -316,10 +316,10 @@
               "cnr_id": "comfy-core"
             },
             "widgets_values": [
-              "4xHFA2k.pth"
+              ""
             ],
             "widgets_values_named": {
-              "model_name": "4xHFA2k.pth"
+              "model_name": ""
             }
           },
           {

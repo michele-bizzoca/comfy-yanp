@@ -14,11 +14,11 @@ class AutoCrop:
 
     def run(self, image, mask):
         if image.shape[1:3] != mask.shape[1:3]:
-            raise ValueError("Auto Crop requires an image and mask of the same width and height.")
+            raise ValueError("Mask Auto Crop requires an image and mask of the same width and height.")
 
         image_count, mask_count = image.shape[0], mask.shape[0]
         if image_count != mask_count and min(image_count, mask_count) != 1:
-            raise ValueError("Auto Crop requires matching batch sizes or a single image or mask.")
+            raise ValueError("Mask Auto Crop requires matching batch sizes or a single image or mask.")
 
         foreground = (mask > 0).any(dim=0)
         rows = foreground.any(dim=1).nonzero(as_tuple=True)[0]
@@ -34,4 +34,4 @@ class AutoCrop:
 
 
 NODE_CLASS_MAPPINGS = {"yanp_auto_crop": AutoCrop}
-NODE_DISPLAY_NAME_MAPPINGS = {"yanp_auto_crop": "Auto Crop"}
+NODE_DISPLAY_NAME_MAPPINGS = {"yanp_auto_crop": "Mask Auto Crop"}
