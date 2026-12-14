@@ -51,7 +51,7 @@
       "title": "Image Size",
       "properties": {
         "previewExposures": [],
-        "category": "YANP/Utils"
+        "category": "YANP/Other"
       },
       "widgets_values": [
         0,
@@ -289,10 +289,10 @@
           }
         ],
         "extra": {
-          "category": "YANP/Utils"
+          "category": "YANP/Other"
         },
         "description": "Provides independently adjustable integer width and height values for image dimensions.",
-        "category": "YANP/Utils"
+        "category": "YANP/Other"
       }
     ]
   },
