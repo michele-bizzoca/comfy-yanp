@@ -5,7 +5,7 @@ import comfy.samplers
 
 class SamplerSelector:
     DESCRIPTION = "Selects and outputs a sampler name from the available ComfyUI KSampler samplers."
-    CATEGORY = "YANP/Input"
+    CATEGORY = "YANP/Primitives"
     FUNCTION = "select"
     RETURN_TYPES = (comfy.samplers.KSampler.SAMPLERS,)
     RETURN_NAMES = ("sampler_name",)
@@ -19,4 +19,4 @@ class SamplerSelector:
 
 
 NODE_CLASS_MAPPINGS = {"YANP_SamplerSelector": SamplerSelector}
-NODE_DISPLAY_NAME_MAPPINGS = {"YANP_SamplerSelector": "Input - Sampler"}
+NODE_DISPLAY_NAME_MAPPINGS = {"YANP_SamplerSelector": "Sampler"}
