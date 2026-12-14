@@ -26,13 +26,13 @@ class YANPMultiplex:
     def VALIDATE_INPUTS(cls, input_types):
         # Every data socket accepts any ComfyUI type; index must remain INT.
         if "index" in input_types and input_types["index"] not in ("INT", "*"):
-            return "Multiplex index must be an INT"
+            return "Multiplexer index must be an INT"
         return True
 
     @classmethod
     def _selected(cls, index):
         if not isinstance(index, int) or not 0 <= index < cls.MAX_INPUTS:
-            raise ValueError("Multiplex index must be between 0 and 15")
+            raise ValueError("Multiplexer index must be between 0 and 15")
         return f"input_{index}"
 
     @classmethod
@@ -50,4 +50,4 @@ class YANPMultiplex:
 
 
 NODE_CLASS_MAPPINGS = {"YANPMultiplex": YANPMultiplex}
-NODE_DISPLAY_NAME_MAPPINGS = {"YANPMultiplex": "Multiplex"}
+NODE_DISPLAY_NAME_MAPPINGS = {"YANPMultiplex": "Multiplexer"}
