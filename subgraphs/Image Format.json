@@ -50,7 +50,7 @@
       "title": "Image Format",
       "properties": {
         "previewExposures": [],
-        "category": "YANP/Other"
+        "category": "YANP/Images"
       }
     }
   ],
@@ -444,9 +444,9 @@
           }
         ],
         "extra": {
-          "category": "YANP/Other"
+          "category": "YANP/Images"
         },
-        "category": "YANP/Other",
+        "category": "YANP/Images",
         "description": "Returns the image width, height, shortest side, and longest side in pixels."
       }
     ]
