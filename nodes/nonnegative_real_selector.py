@@ -2,7 +2,7 @@ import math
 
 
 class NonNegativeRealSelector:
-    DESCRIPTION = "Provides a nonnegative floating-point input value rounded to two significant digits."
+    DESCRIPTION = "Provides a nonnegative floating-point input value rounded to two decimal places."
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -10,7 +10,7 @@ class NonNegativeRealSelector:
             "required": {
                 "value": (
                     "FLOAT",
-                    {"default": 1.0, "min": 0.0, "step": 0.01, "round": 0},
+                    {"default": 1.0, "min": 0.0, "step": 0.01, "round": 0.01, "precision": 2},
                 ),
             }
         }
@@ -24,10 +24,7 @@ class NonNegativeRealSelector:
         value = float(value)
         if not math.isfinite(value) or value < 0:
             raise ValueError("Non-Negative Real Number requires a finite nonnegative value.")
-        rounded = float(format(value, ".2g"))
-        if not math.isfinite(rounded):
-            raise ValueError("Rounded value exceeds the finite FLOAT range.")
-        return (rounded,)
+        return (round(value, 2),)
 
 
 NODE_CLASS_MAPPINGS = {
