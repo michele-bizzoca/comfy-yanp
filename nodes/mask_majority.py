@@ -7,6 +7,7 @@ MIN_INPUTS = 2
 
 class MaskMajority:
     """Independent vote requirements partition pixels into yes/no/maybe."""
+    DESCRIPTION = "Combines two to eight equally sized masks by thresholding pixel votes, then partitions pixels into exclusive yes, no, and maybe masks using independent vote requirements."
     RETURN_TYPES = ("MASK", "MASK", "MASK")
     RETURN_NAMES = ("yes", "no", "maybe")
     FUNCTION = "run"

@@ -2,6 +2,7 @@ ANY = "*"
 
 
 class YANPIdentity:
+    DESCRIPTION = "Passes any input value through unchanged."
     @classmethod
     def INPUT_TYPES(cls):
         return {

@@ -5,6 +5,7 @@ MAX_INPUTS = 8
 
 
 class MaskMin:
+    DESCRIPTION = "Returns one mask containing the pixelwise minimum across up to eight inputs and all their batch items. Spatial dimensions must match."
     RETURN_TYPES = ("MASK",)
     RETURN_NAMES = ("mask",)
     FUNCTION = "run"

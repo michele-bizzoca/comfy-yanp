@@ -5,6 +5,7 @@ import torch
 
 
 class MaskGrow:
+    DESCRIPTION = "Dilates or erodes a mask using a signed distance normalized to a 1024-pixel short side. Positive values grow the mask; negative values shrink it."
     RETURN_TYPES = ("MASK",)
     RETURN_NAMES = ("mask",)
     FUNCTION = "run"

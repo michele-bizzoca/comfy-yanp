@@ -112,7 +112,7 @@
         "revision": 0,
         "config": {},
         "name": "Smart Scale (Int)",
-        "description": "Flexible combination of AI and traditional scaling (to a length).",
+        "description": "Resizes an image to a target width, height, shortest side, or longest side in pixels, with optional AI upscaling followed by conventional resampling. Preserves aspect ratio.",
         "inputNode": {
           "id": -10,
           "bounding": [

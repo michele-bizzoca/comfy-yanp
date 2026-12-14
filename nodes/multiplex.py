@@ -2,6 +2,7 @@ from comfy_execution.graph import ExecutionBlocker
 
 
 class YANPMultiplex:
+    DESCRIPTION = "Routes one of up to sixteen inputs to the output using a zero-based index. Only the selected branch is evaluated; a missing selected value blocks downstream execution."
     MAX_INPUTS = 16
 
     @classmethod

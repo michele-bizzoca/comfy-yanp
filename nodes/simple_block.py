@@ -5,6 +5,7 @@ ANY = "*"
 
 
 class YANPSimpleBlock:
+    DESCRIPTION = "Passes the input when enabled; when disabled, skips upstream evaluation and blocks downstream execution."
     @classmethod
     def INPUT_TYPES(cls):
         return {

@@ -291,7 +291,7 @@
         "extra": {
           "category": "YANP/Utils"
         },
-        "description": "Width and height.",
+        "description": "Provides independently adjustable integer width and height values for image dimensions.",
         "category": "YANP/Utils"
       }
     ]

@@ -21,6 +21,7 @@ class _AnyOptional(dict):
 
 
 class EmbeddingLoader:
+    DESCRIPTION = "Adds enabled textual inversion embeddings with individual strengths before or after up to eight input prompts."
     MAX_PAIRS = 8
 
     @classmethod

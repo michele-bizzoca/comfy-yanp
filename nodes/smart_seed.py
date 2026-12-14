@@ -5,6 +5,7 @@ MAX_SEED = 2**63
 
 
 class SmartSeed:
+    DESCRIPTION = "Generates a new random seed on each run in Random mode, or reuses the entered seed when Random is disabled. Displays the actual seed used."
     @classmethod
     def INPUT_TYPES(cls):
         return {

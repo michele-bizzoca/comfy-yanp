@@ -2,6 +2,7 @@
 
 
 class Assert:
+    DESCRIPTION = "Raises an error with the specified message when the input condition is false; otherwise execution continues."
     @classmethod
     def INPUT_TYPES(cls):
         return {

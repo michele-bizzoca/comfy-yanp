@@ -1,7 +1,8 @@
 import torch
 
 
-class MonochromeImageSize:
+class BackgroundSize:
+    DESCRIPTION = "Creates a white, black, or gray checkerboard RGB image of the specified width and height. Chess uses 32 cells along the short side (when resolution permits), alternating #555555 and #AAAAAA."
     CATEGORY = "YANP/Images"
     FUNCTION = "run"
     RETURN_TYPES = ("IMAGE",)
@@ -30,5 +31,5 @@ class MonochromeImageSize:
         return (torch.full((1, height, width, 3), value, dtype=torch.float32),)
 
 
-NODE_CLASS_MAPPINGS = {"yanp_background": MonochromeImageSize}
-NODE_DISPLAY_NAME_MAPPINGS = {"yanp_background": "Monochrome Image (Size)"}
+NODE_CLASS_MAPPINGS = {"yanp_background": BackgroundSize}
+NODE_DISPLAY_NAME_MAPPINGS = {"yanp_background": "Background (Size)"}

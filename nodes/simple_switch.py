@@ -13,6 +13,7 @@ DISCONNECTED = _Disconnected()
 
 
 class YANPSimpleSwitch:
+    DESCRIPTION = "Passes the input when connected. When disconnected, skips upstream evaluation and returns a disconnected-value marker."
     @classmethod
     def INPUT_TYPES(cls):
         return {

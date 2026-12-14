@@ -4,6 +4,7 @@ import comfy.samplers
 
 
 class SchedulerSelector:
+    DESCRIPTION = "Selects and outputs a scheduler name from the available ComfyUI KSampler schedulers."
     CATEGORY = "YANP/Input"
     FUNCTION = "select"
     RETURN_TYPES = (comfy.samplers.KSampler.SCHEDULERS,)

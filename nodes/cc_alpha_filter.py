@@ -47,6 +47,7 @@ def _cc_alpha_filter(alpha, radius_at_1024_px, alpha_threshold, area_threshold_a
 
 
 class CCAlphaFilter:
+    DESCRIPTION = "Filters mask regions using a local disk-mean alpha threshold and connected-component area threshold, preserving the original alpha of retained pixels. Radius and area are normalized to a 1024-pixel short side."
     RETURN_TYPES = ("MASK",)
     RETURN_NAMES = ("mask",)
     FUNCTION = "run"

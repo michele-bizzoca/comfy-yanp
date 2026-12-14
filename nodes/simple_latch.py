@@ -7,6 +7,7 @@ _MEMORY = {}
 
 
 class MemoryLatch:
+    DESCRIPTION = "Passes and remembers the current input when enabled. When disabled, returns the last stored value without evaluating the input, or blocks execution if no value has been stored."
     @classmethod
     def INPUT_TYPES(cls):
         return {

@@ -1,4 +1,5 @@
 class StatefulMultiline:
+    DESCRIPTION = "Provides editable multiline text as a string output."
     @classmethod
     def INPUT_TYPES(cls):
         return {

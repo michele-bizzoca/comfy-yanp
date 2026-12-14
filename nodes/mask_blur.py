@@ -5,6 +5,7 @@ import torch.nn.functional as F
 
 
 class MaskBlur:
+    DESCRIPTION = "Applies Gaussian blur to a mask, with a radius normalized to a 1024-pixel short side and a fade parameter controlling the Gaussian spread."
     RETURN_TYPES = ("MASK",)
     RETURN_NAMES = ("mask",)
     FUNCTION = "run"

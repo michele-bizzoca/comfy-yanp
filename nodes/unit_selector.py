@@ -1,4 +1,5 @@
 class UnitSelector:
+    DESCRIPTION = "Provides a floating-point input value constrained to the range 0 to 1."
     @classmethod
     def INPUT_TYPES(cls):
         return {

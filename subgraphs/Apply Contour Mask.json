@@ -421,7 +421,8 @@
         "extra": {
           "category": "YANP/Masks"
         },
-        "category": "YANP/Masks"
+        "category": "YANP/Masks",
+        "description": "Overlays a white, black, or gray checkerboard color onto the input image wherever the mask is active, leaving unmasked areas unchanged."
       }
     ]
   },

@@ -421,7 +421,8 @@
         "extra": {
           "category": "YANP/Masks"
         },
-        "category": "YANP/Masks"
+        "category": "YANP/Masks",
+        "description": "Composites the masked foreground of the input image onto a white, black, or gray checkerboard background of the same dimensions."
       }
     ]
   },

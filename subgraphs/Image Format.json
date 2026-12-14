@@ -446,7 +446,8 @@
         "extra": {
           "category": "YANP/Utils"
         },
-        "category": "YANP/Utils"
+        "category": "YANP/Utils",
+        "description": "Returns the image width, height, shortest side, and longest side in pixels."
       }
     ]
   },

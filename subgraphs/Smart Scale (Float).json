@@ -117,7 +117,7 @@
         "revision": 0,
         "config": {},
         "name": "Smart Scale (Float)",
-        "description": "Flexible combination of AI and traditional scaling (by a factor).",
+        "description": "Resizes an image by a scale factor or to a target megapixel count, with optional AI upscaling followed by conventional resampling. Preserves aspect ratio.",
         "inputNode": {
           "id": -10,
           "bounding": [

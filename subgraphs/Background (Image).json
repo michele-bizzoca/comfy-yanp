@@ -36,9 +36,9 @@
           "links": null
         }
       ],
-      "title": "Monochrome Image (Image)",
+      "title": "Background (Image)",
       "properties": {
-        "Node name for S&R": "Monochrome Image (Image)",
+        "Node name for S&R": "Background (Image)",
         "cnr_id": "comfy-yanp",
         "category": "YANP/Utils",
         "previewExposures": []
@@ -67,7 +67,7 @@
         },
         "revision": 1,
         "config": {},
-        "name": "Monochrome Image (Image)",
+        "name": "Background (Image)",
         "inputNode": {
           "id": -10,
           "bounding": [
@@ -251,7 +251,7 @@
               "height": 512,
               "color": "white"
             },
-            "title": "Monochrome Image (Size)"
+            "title": "Background (Size)"
           }
         ],
         "groups": [],
@@ -300,7 +300,7 @@
         "extra": {
           "category": "YANP/Utils"
         },
-        "description": "Creates a white, black or chess image matching the input image dimensions.",
+        "description": "Creates a white, black, or gray checkerboard RGB background matching the input image dimensions. Chess uses 32 cells along the short side when resolution permits.",
         "category": "YANP/Utils"
       },
       {
@@ -690,7 +690,8 @@
         "extra": {
           "category": "YANP/Utils"
         },
-        "category": "YANP/Utils"
+        "category": "YANP/Utils",
+        "description": "Returns the image width, height, shortest side, and longest side in pixels."
       }
     ]
   },

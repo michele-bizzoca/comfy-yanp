@@ -5,6 +5,7 @@ class _AnyInputDict(dict):
 
 
 class YANPStringConcatenate:
+    DESCRIPTION = "Joins up to eight input strings in socket order using the specified separator."
     MAX_STRINGS = 8
 
     @classmethod

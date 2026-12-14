@@ -1,4 +1,5 @@
 class NaturalSelector:
+    DESCRIPTION = "Provides a nonnegative whole-number input value for use elsewhere in the workflow."
     @classmethod
     def INPUT_TYPES(cls):
         return {

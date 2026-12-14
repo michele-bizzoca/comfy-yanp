@@ -36,6 +36,7 @@ def kind_of(value):
 
 
 class YANPLoraLoader:
+    DESCRIPTION = "Applies a shared list of enabled LoRAs in order to up to eight MODEL or CLIP inputs, with independent model and CLIP strengths."
     @classmethod
     def INPUT_TYPES(cls):
         # Like Embedding Loader: the backend declares every possible input,
