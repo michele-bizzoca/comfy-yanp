@@ -34,17 +34,17 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 ### Smart Scale
 
 Resizes an image using one of four built-in methods or an installed upscale model.
-Smart Scale is now a Python node under **YANP → Images**.
+Smart Scale is a Python node under **YANP → Images**. Both the input and output are named `image`.
 
 | Control | Behavior |
 |---|---|
-| **Model** | Choose `Built-in: bicubic`, `Built-in: lanczos`, `Built-in: linear` (bilinear), `Built-in: nearest` (nearest-exact), or an installed upscale model. |
-| **Scaler** | Interpolation for the final resize after model upscaling. Ignored for Built-in methods. |
+| **Model** | Choose `Built-in: Bicubic`, `Built-in: Lanczos`, `Built-in: Linear` (bilinear), `Built-in: Nearest` (nearest-exact), or an installed upscale model. |
 | **Mode** | `factor` scales both dimensions; `mpx` sets the target megapixels; `width`, `height`, `short`, and `long` set the selected edge in pixels. |
 | **Value** | A non-negative number. The default is `1`. |
 
 For positive values, the target is calculated from the original input dimensions.
-The node skips interpolation if the current image already matches the target.
+If a model needs a final resize, Smart Scale uses bicubic interpolation. The node
+skips interpolation if the current image already matches the target.
 For example, `factor = 1` with a Built-in method returns the input unchanged.
 With a 4× upscale model and `factor = 4`, the model runs without a final resize
 if its output already matches the target.
