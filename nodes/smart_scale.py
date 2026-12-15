@@ -27,7 +27,7 @@ class SmartScale:
         "Built-in: Linear": "bilinear",
         "Built-in: Nearest": "nearest-exact",
     }
-    MODES = ["factor", "mpx", "width", "height", "short", "long"]
+    MODES = ["Factor", "Mpx", "Width", "Height", "Short", "Long"]
 
     @classmethod
     def INPUT_TYPES(cls):
@@ -36,7 +36,7 @@ class SmartScale:
             "required": {
                 "image": ("IMAGE",),
                 "model_name": (choices, {"default": choices[0], "display_name": "Model"}),
-                "choice": (cls.MODES, {"default": "factor", "display_name": "Mode"}),
+                "choice": (cls.MODES, {"default": "Factor", "display_name": "Mode"}),
                 "value_1": ("FLOAT", {"default": 1.0, "min": 0.0, "round": 0.01,
                                       "step": 0.01, "precision": 2, "display_name": "Value"}),
             },
@@ -69,7 +69,7 @@ class SmartScale:
             raise ValueError("Smart Scale: Value must be greater than zero for a Built-in method.")
 
         if value_1 > 0:
-            factor = self._factor(choice, value_1, width, height)
+            factor = self._factor(choice.lower(), value_1, width, height)
             out_width = max(1, round(width * factor))
             out_height = max(1, round(height * factor))
 
