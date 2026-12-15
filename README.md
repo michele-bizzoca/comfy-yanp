@@ -23,38 +23,13 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 
 | Category | Nodes |
 |---|---|
-| **Primitives** | Assert, Identity, Natural Number, Non-Negative Real Number, Unit Interval, Sampler, Scheduler |
+| **Primitives** | Assert, Identity, Natural, Non-Negative Real, Unit Interval, Sampler, Scheduler |
 | **Circuits** | Blocker, Latch, Multiplexer, Switch |
 | **Images** | Monochrome Image, CC Alpha Filter, Smart Scale |
 | **Masks** | Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
 | **Loaders** | Embedding Loader, LoRA Loader |
 | **Text** | Concat Strings |
 | **Other** | Smart Seed, Stateful Multiline, Upscaler Scale |
-
-### Smart Scale
-
-Resizes an image using one of four built-in methods or an installed upscale model.
-Smart Scale is a Python node under **YANP → Images**. Both the input and output are named `image`.
-
-| Control | Behavior |
-|---|---|
-| **Model** | Choose `Built-in: Bicubic`, `Built-in: Lanczos`, `Built-in: Linear` (bilinear), `Built-in: Nearest` (nearest-exact), or an installed upscale model. |
-| **Mode** | `Factor` scales both dimensions; `Mpx` sets the target megapixels; `Width`, `Height`, `Short`, and `Long` set the selected edge in pixels. |
-| **Value** | A non-negative number. The default is `1`. |
-
-For positive values, the target is calculated from the original input dimensions.
-If a model needs a final resize, Smart Scale uses bicubic interpolation. The node
-skips interpolation if the current image already matches the target.
-For example, `Factor = 1` with a Built-in method returns the input unchanged.
-With a 4× upscale model and `Factor = 4`, the model runs without a final resize
-if its output already matches the target.
-
-In every mode, `0` runs the selected upscale model at its native output size
-without interpolation. A Built-in method with `0` raises an error.
-
-Existing workflows that embed the old subgraph are not migrated automatically.
-To switch, replace that instance with the Python node and choose a Built-in
-method in place of **AI off**, or a model in place of **AI on**.
 
 ## Subgraphs
 
