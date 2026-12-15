@@ -43,7 +43,7 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 
 ## External dependencies
 
-Some nodes rely on the following extensions:
+Some nodes rely on the following ComfyUI extensions:
 
 | Extension | Required by |
 |---|---|
