@@ -33,15 +33,28 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 
 ### Smart Scale
 
-Choose one of the four built-in interpolators in **Model**, or choose an installed
-upscale model. **Scaler** is the final interpolation method in the model branch only.
-**Mode** takes a factor, megapixels, or a target width, height, short side or long side;
-resizing preserves the input proportions up to pixel rounding. When the current
-image matches the requested dimensions, no interpolation is performed. In all
-modes, zero runs an upscale model at its native output size with no final resize.
-Zero is invalid for built-in interpolation.
-Existing workflows that already embed the old Smart Scale subgraph are not
-automatically converted.
+Resizes an image using one of four built-in methods or an installed upscale model.
+Smart Scale is now a Python node under **YANP → Images**.
+
+| Control | Behavior |
+|---|---|
+| **Model** | Choose `Built-in: bicubic`, `Built-in: lanczos`, `Built-in: linear` (bilinear), `Built-in: nearest` (nearest-exact), or an installed upscale model. |
+| **Scaler** | Interpolation for the final resize after model upscaling. Ignored for Built-in methods. |
+| **Mode** | `factor` scales both dimensions; `mpx` sets the target megapixels; `width`, `height`, `short`, and `long` set the selected edge in pixels. |
+| **Value** | A non-negative number. The default is `1`. |
+
+For positive values, the target is calculated from the original input dimensions.
+The node skips interpolation if the current image already matches the target.
+For example, `factor = 1` with a Built-in method returns the input unchanged.
+With a 4× upscale model and `factor = 4`, the model runs without a final resize
+if its output already matches the target.
+
+In every mode, `0` runs the selected upscale model at its native output size
+without interpolation. A Built-in method with `0` raises an error.
+
+Existing workflows that embed the old subgraph are not migrated automatically.
+To switch, replace that instance with the Python node and choose a Built-in
+method in place of **AI off**, or a model in place of **AI on**.
 
 ## Subgraphs
 
