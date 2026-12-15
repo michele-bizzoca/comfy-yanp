@@ -23,7 +23,7 @@ class NonNegativeRealSelector:
     def select(self, value):
         value = float(value)
         if not math.isfinite(value) or value < 0:
-            raise ValueError("Non-Negative Real Number requires a finite nonnegative value.")
+            raise ValueError("Non-Negative Real requires a finite nonnegative value.")
         return (round(value, 2),)
 
 
@@ -32,5 +32,5 @@ NODE_CLASS_MAPPINGS = {
 }
 
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANP_NonNegativeRealSelector": "Non-Negative Real Number",
+    "YANP_NonNegativeRealSelector": "Non-Negative Real",
 }
