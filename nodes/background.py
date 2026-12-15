@@ -1,7 +1,7 @@
 import torch
 
 
-class MonochromeImage:
+class Background:
     DESCRIPTION = "Creates a white, black, or gray checkerboard RGB image using either a reference image or both width and height. Other input combinations are invalid. Chess uses 32 cells along the short side (when resolution permits), alternating #555555 and #AAAAAA."
     CATEGORY = "YANP/Images"
     FUNCTION = "run"
@@ -26,9 +26,9 @@ class MonochromeImage:
         if image is not None and width is None and height is None:
             height, width = image.shape[1:3]
         elif image is not None or width is None or height is None:
-            raise ValueError("Monochrome Image requires either image alone or both width and height.")
+            raise ValueError("Background requires either image alone or both width and height.")
         if width < 1 or height < 1:
-            raise ValueError("Monochrome Image requires positive dimensions.")
+            raise ValueError("Background requires positive dimensions.")
         if color == "chess":
             short_side = min(width, height)
             count = min(32, short_side)
@@ -42,5 +42,5 @@ class MonochromeImage:
         return (torch.full((1, height, width, 3), value, dtype=torch.float32),)
 
 
-NODE_CLASS_MAPPINGS = {"yanp_background": MonochromeImage}
-NODE_DISPLAY_NAME_MAPPINGS = {"yanp_background": "Monochrome Image"}
+NODE_CLASS_MAPPINGS = {"yanp_background": Background}
+NODE_DISPLAY_NAME_MAPPINGS = {"yanp_background": "Background"}
