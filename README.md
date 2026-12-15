@@ -1,6 +1,6 @@
 # Comfy YANP
 
-**Yet Another Node Package**
+**Yet Another (Comfy UI) Node Package**
 
 A collection of custom nodes and reusable subgraphs for ComfyUI, designed to simplify workflow logic, image processing, mask manipulation and everyday tasks.
 
