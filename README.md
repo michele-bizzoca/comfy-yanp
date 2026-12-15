@@ -25,11 +25,23 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 |---|---|
 | **Primitives** | Assert, Identity, Natural Number, Non-Negative Real Number, Unit Interval, Sampler, Scheduler |
 | **Circuits** | Blocker, Latch, Multiplexer, Switch |
-| **Images** | Monochrome Image, CC Alpha Filter |
+| **Images** | Monochrome Image, CC Alpha Filter, Smart Scale |
 | **Masks** | Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
 | **Loaders** | Embedding Loader, LoRA Loader |
 | **Text** | Concat Strings |
 | **Other** | Smart Seed, Stateful Multiline, Upscaler Scale |
+
+### Smart Scale
+
+Choose one of the four built-in interpolators in **Model**, or choose an installed
+upscale model. **Scaler** is the final interpolation method in the model branch only.
+**Mode** takes a factor, megapixels, or a target width, height, short side or long side;
+resizing preserves the input proportions up to pixel rounding. When the current
+image matches the requested dimensions, no interpolation is performed. In all
+modes, zero runs an upscale model at its native output size with no final resize.
+Zero is invalid for built-in interpolation.
+Existing workflows that already embed the old Smart Scale subgraph are not
+automatically converted.
 
 ## Subgraphs
 
@@ -38,7 +50,6 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 | **Anime Lines** | Extract anime line masks with adjustable expansion. |
 | **Anime Fills** | Extract flat color regions by removing line art. |
 | **Image Format** | Retrieve image dimensions and edge lengths. |
-| **Smart Scale** | Resize by scale factor, megapixel count or target edge length, with optional AI upscaling. |
 | **Apply Contour Mask** | Overlay masked regions with a selected color. |
 | **Apply Foreground Mask** | Composite a foreground onto a selected background. |
 
