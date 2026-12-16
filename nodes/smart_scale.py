@@ -11,7 +11,7 @@ from .nonnegative_real_selector import NonNegativeRealSelector
 
 class SmartScale:
     DESCRIPTION = (
-        "Resizes an image by factor, megapixels or target edge length. Choose a built-in "
+        "Resizes an image by factor, Mpx (1 Mpx = 1024 x 1024 pixels of area), or target edge length. Choose a built-in "
         "interpolation method or an installed upscale model. After model upscaling, any final "
         "resize uses bicubic interpolation. Zero runs a model at native scale and "
         "is invalid for built-in interpolation."
@@ -47,7 +47,7 @@ class SmartScale:
         if mode == "factor":
             return value
         if mode == "mpx":
-            return math.sqrt(value * 1_000_000 / (width * height))
+            return math.sqrt(value * (1024 ** 2) / (width * height))
 
         edge = {
             "width": width, "height": height,
