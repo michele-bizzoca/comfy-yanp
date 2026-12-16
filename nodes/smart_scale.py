@@ -13,7 +13,8 @@ class SmartScale:
     DESCRIPTION = (
         "Resizes an image by factor, Mpx (1 Mpx = 1024 x 1024 pixels of area), or target edge length. Choose a built-in "
         "interpolation method or an installed upscale model. After model upscaling, any final "
-        "resize uses bicubic interpolation. Zero runs a model at native scale and "
+        "resize uses bicubic interpolation. Built-in: Identity returns the original image, "
+        "ignoring Mode and Value. Zero runs a model at native scale and "
         "is invalid for built-in interpolation."
     )
     CATEGORY = "YANP/Images"
@@ -27,11 +28,12 @@ class SmartScale:
         "Built-in: Linear": "bilinear",
         "Built-in: Nearest": "nearest-exact",
     }
+    IDENTITY = "Built-in: Identity"
     MODES = ["Factor", "Mpx", "Width", "Height", "Short", "Long"]
 
     @classmethod
     def INPUT_TYPES(cls):
-        choices = [*cls.BUILT_INS, *folder_paths.get_filename_list("upscale_models")]
+        choices = [*cls.BUILT_INS, cls.IDENTITY, *folder_paths.get_filename_list("upscale_models")]
         return {
             "required": {
                 "image": ("IMAGE",),
@@ -62,6 +64,9 @@ class SmartScale:
         return getattr(node_output, "result", node_output)[0]
 
     def scale(self, image, model_name, choice, value_1):
+        if model_name == self.IDENTITY:
+            return (image,)
+
         height, width = image.shape[1:3]
         value_1 = NonNegativeRealSelector().select(value_1)[0]
         builtin = self.BUILT_INS.get(model_name)
