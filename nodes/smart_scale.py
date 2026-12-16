@@ -14,7 +14,7 @@ class SmartScale:
         "Resizes an image by factor, Mpx (1 Mpx = 1024 x 1024 pixels of area), or target edge length. Choose a built-in "
         "interpolation method or an installed upscale model. After model upscaling, any final "
         "resize uses bicubic interpolation. Built-in: Identity returns the original image, "
-        "ignoring Mode and Value. Zero runs a model at native scale and "
+        "locking Mode to Factor and Value to 1 in the UI. Zero runs a model at native scale and "
         "is invalid for built-in interpolation."
     )
     CATEGORY = "YANP/Images"
