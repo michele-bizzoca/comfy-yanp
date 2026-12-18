@@ -1,13 +1,10 @@
-from comfy_execution.graph_utils import ExecutionBlocker
-
-
 ANY = "*"
 
 _MEMORY = {}
 
 
 class MemoryLatch:
-    DESCRIPTION = "Passes and remembers the current input when enabled. When disabled, returns the last stored value without evaluating the input, or blocks execution if no value has been stored. Enable Empty as None to return None instead of blocking."
+    DESCRIPTION = "Passes and remembers the current input when enabled. When disabled, returns the last stored value without evaluating the input, or returns None if no value has been stored."
     @classmethod
     def INPUT_TYPES(cls):
         return {
@@ -20,7 +17,6 @@ class MemoryLatch:
             },
             "optional": {
                 "input": (ANY, {"lazy": True}),
-                "Empty as None": ("BOOLEAN", {"default": False}),
             },
             "hidden": {
                 "unique_id": "UNIQUE_ID",
@@ -42,16 +38,11 @@ class MemoryLatch:
             return ["input"]
         return []
 
-    def latch(self, Pass, input=None, unique_id=None, **options):
+    def latch(self, Pass, input=None, unique_id=None):
         key = str(unique_id)
 
         if not Pass:
-            if key in _MEMORY:
-                return (_MEMORY[key],)
-
-            if options.get("Empty as None", False):
-                return (None,)
-            return (ExecutionBlocker(None),)
+            return (_MEMORY.get(key),)
 
         _MEMORY[key] = input
         return (input,)
