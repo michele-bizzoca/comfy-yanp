@@ -108,8 +108,11 @@ app.registerExtension({
             }
         }
 
-        const widget = node.addDOMWidget("gallery", "quick-gallery", panel, { serialize: false });
-        widget.computeSize = () => [300, 240];
+        node.addDOMWidget("gallery", "quick-gallery", panel, {
+            serialize: false,
+            getHeight: () => "100%",
+            getMinHeight: () => 80,
+        });
         node.setSize([320, 340]);
         render();
         const timer = setInterval(refresh, 1500);
