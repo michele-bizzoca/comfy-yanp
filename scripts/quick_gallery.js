@@ -22,7 +22,9 @@ app.registerExtension({
         addSpacer("directory-bottom-space", directoryIndex + 2);
 
         const panel = document.createElement("div");
-        panel.style.cssText = "display:flex;flex-direction:column;gap:6px;height:100%";
+        panel.style.cssText = "display:flex;flex-direction:column;height:100%;box-sizing:border-box";
+        panel.style.gap = padding + "px";
+        panel.style.paddingBottom = padding + "px";
         const image = document.createElement("img");
         image.style.cssText = "width:100%;flex:1;min-height:0;object-fit:contain";
         const status = document.createElement("div");
