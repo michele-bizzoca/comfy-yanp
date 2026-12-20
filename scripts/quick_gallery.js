@@ -30,6 +30,7 @@ app.registerExtension({
         image.style.cssText = "width:100%;flex:1;min-height:0;object-fit:contain";
         const status = document.createElement("div");
         status.style.cssText = "text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+        status.style.fontSize = "70%";
         status.setAttribute("aria-live", "polite");
         panel.append(image, status);
 
