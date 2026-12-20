@@ -89,12 +89,12 @@ app.registerExtension({
 
                 const selected = loadedDirectory === requested ? images[index]?.name : restoredSelection;
                 restoredSelection = undefined;
-                const last = index === images.length - 1;
+                const followNewest = loadedDirectory === requested && index === 0;
                 loadedDirectory = requested;
                 folder = data.folder;
-                images = data.images;
+                images = [...data.images].reverse();
                 const previous = images.findIndex(item => item.name === selected);
-                index = Math.max(0, last || previous < 0 ? images.length - 1 : previous);
+                index = followNewest ? 0 : Math.max(0, previous);
                 message = "No images in this folder";
                 render();
             } catch (error) {
