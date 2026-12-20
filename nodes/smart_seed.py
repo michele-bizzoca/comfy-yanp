@@ -40,9 +40,9 @@ class SmartSeed:
 
     @classmethod
     def IS_CHANGED(cls, Random=True, Seed="", **kwargs):
-        # Random mode must execute on every queued run. With Random disabled,
-        # the visible Seed value fully determines the output.
-        if Random:
+        # ComfyUI passes None for linked inputs during cache fingerprinting.
+        # Run again so generate can use the resolved Random value.
+        if Random is None or Random:
             return float("nan")
         return str(Seed)
 
