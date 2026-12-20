@@ -23,16 +23,15 @@ app.registerExtension({
 
         const directoryIndex = node.widgets.indexOf(directory);
         addSpacer("directory-top-space", directoryIndex);
-        addSpacer("directory-bottom-space", directoryIndex + 2);
 
         const panel = document.createElement("div");
         panel.style.cssText = "display:flex;flex-direction:column;height:100%;box-sizing:border-box";
-        panel.style.gap = padding + "px";
+        panel.style.gap = (padding + 4) + "px";
         panel.style.paddingBottom = padding + "px";
         const image = document.createElement("img");
-        image.style.cssText = "width:100%;flex:1;min-height:0;object-fit:contain";
+        image.style.cssText = "width:100%;flex:1 1 0;min-height:0;object-fit:contain";
         const status = document.createElement("div");
-        status.style.cssText = "text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
+        status.style.cssText = "flex-shrink:0;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
         status.style.fontSize = "80%";
         status.setAttribute("aria-live", "polite");
         panel.append(image, status);
