@@ -8,6 +8,9 @@ app.registerExtension({
         if (node.comfyClass !== "YANPQuickGallery") return;
         const directory = node.widgets.find(widget => widget.name === "directory");
         directory.label = "subfolder";
+        const selection = node.widgets.find(widget => widget.name === "selected_image");
+        selection.type = "hidden";
+        selection.computeSize = () => [0, -4];
         const padding = 6;
         function addSpacer(name, index) {
             const spacer = node.addCustomWidget({
@@ -30,7 +33,7 @@ app.registerExtension({
         image.style.cssText = "width:100%;flex:1;min-height:0;object-fit:contain";
         const status = document.createElement("div");
         status.style.cssText = "text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
-        status.style.fontSize = "70%";
+        status.style.fontSize = "80%";
         status.setAttribute("aria-live", "polite");
         panel.append(image, status);
 
@@ -38,6 +41,7 @@ app.registerExtension({
         let index = 0;
         let folder = "";
         let loadedDirectory;
+        let restoredSelection = selection.value;
         let message = "Loading…";
         let pending = false;
         let removed = false;
@@ -52,6 +56,7 @@ app.registerExtension({
 
         function render() {
             const current = images[index];
+            selection.value = current?.name ?? restoredSelection ?? "";
             image.hidden = !current;
             if (current) {
                 const query = new URLSearchParams({
@@ -83,7 +88,8 @@ app.registerExtension({
                 const data = await response.json();
                 if (removed || requested !== String(directory.value ?? "")) return;
 
-                const selected = loadedDirectory === requested ? images[index]?.name : undefined;
+                const selected = loadedDirectory === requested ? images[index]?.name : restoredSelection;
+                restoredSelection = undefined;
                 const last = index === images.length - 1;
                 loadedDirectory = requested;
                 folder = data.folder;

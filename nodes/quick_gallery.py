@@ -1,6 +1,9 @@
 from pathlib import Path
 
 from aiohttp import web
+import numpy as np
+from PIL import Image, ImageOps
+import torch
 import folder_paths
 from server import PromptServer
 
@@ -45,15 +48,46 @@ async def list_gallery_images(request):
 class QuickGallery:
     CATEGORY = "YANP/Other"
     DESCRIPTION = "Browse images in a folder under ComfyUI output."
-    RETURN_TYPES = ()
+    RETURN_TYPES = ("IMAGE",)
+    RETURN_NAMES = ("image",)
     FUNCTION = "browse"
 
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required": {"directory": ("STRING", {"default": ""})}}
+        return {
+            "required": {"directory": ("STRING", {"default": ""})},
+            "optional": {"selected_image": ("STRING", {"default": ""})},
+        }
 
-    def browse(self, directory):
-        return ()
+    @staticmethod
+    def _selected_path(directory, selected_image):
+        relative = Path(directory)
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Use a folder relative to output.")
+        if not selected_image or Path(selected_image).name != selected_image:
+            raise ValueError("Select an image in Quick Gallery.")
+        root = Path(folder_paths.get_output_directory()).resolve()
+        folder = (root / relative).resolve()
+        path = folder / selected_image
+        if (not folder.is_relative_to(root) or path.is_symlink()
+                or path.suffix.lower() not in IMAGE_EXTENSIONS or not path.is_file()):
+            raise ValueError("The selected gallery image is unavailable.")
+        return path
+
+    @classmethod
+    def IS_CHANGED(cls, directory, selected_image=""):
+        try:
+            path = cls._selected_path(directory, selected_image)
+            return str(path.stat().st_mtime_ns)
+        except (ValueError, OSError):
+            return float("nan")
+
+    def browse(self, directory, selected_image=""):
+        path = self._selected_path(directory, selected_image)
+        with Image.open(path) as source:
+            image = ImageOps.exif_transpose(source).convert("RGB")
+            pixels = np.asarray(image, dtype=np.float32) / 255.0
+        return (torch.from_numpy(pixels).unsqueeze(0),)
 
 
 NODE_CLASS_MAPPINGS = {"YANPQuickGallery": QuickGallery}
