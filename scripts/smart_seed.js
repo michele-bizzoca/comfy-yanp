@@ -87,18 +87,7 @@ app.registerExtension({
             const seedWidget = getSeedWidget(node);
             if (!seedWidget || value === undefined || value === null) return;
 
-            const seedText = String(value);
-            if (typeof seedWidget.setValue === "function") {
-                seedWidget.setValue(seedText, { node, canvas: app.canvas });
-            } else {
-                const previousValue = seedWidget.value;
-                if (previousValue !== seedText) {
-                    seedWidget.value = seedText;
-                    node.onWidgetChanged?.(seedWidget.name, seedText, previousValue, seedWidget);
-                    node.graph?.incrementVersion?.();
-                }
-            }
-
+            seedWidget.value = String(value);
             node.setDirtyCanvas?.(true, true);
             app.graph?.setDirtyCanvas?.(true, true);
         }
