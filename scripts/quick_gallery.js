@@ -7,16 +7,28 @@ app.registerExtension({
     nodeCreated(node) {
         if (node.comfyClass !== "YANPQuickGallery") return;
         const directory = node.widgets.find(widget => widget.name === "directory");
+        const padding = 6;
+        function addSpacer(name, index) {
+            const spacer = node.addCustomWidget({
+                name, type: "quick-gallery-spacer", options: { serialize: false },
+                computeSize: () => [0, padding], draw() {},
+            });
+            node.widgets.splice(node.widgets.indexOf(spacer), 1);
+            node.widgets.splice(index, 0, spacer);
+        }
+
+        const directoryIndex = node.widgets.indexOf(directory);
+        addSpacer("directory-top-space", directoryIndex);
+        addSpacer("directory-bottom-space", directoryIndex + 2);
+
         const panel = document.createElement("div");
         panel.style.cssText = "display:flex;flex-direction:column;gap:6px;height:100%";
         const image = document.createElement("img");
         image.style.cssText = "width:100%;flex:1;min-height:0;object-fit:contain";
-        const controls = document.createElement("div");
-        controls.style.cssText = "display:flex;justify-content:center;gap:6px";
         const status = document.createElement("div");
         status.style.cssText = "text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap";
         status.setAttribute("aria-live", "polite");
-        panel.append(image, controls, status);
+        panel.append(image, status);
 
         let images = [];
         let index = 0;
@@ -25,25 +37,6 @@ app.registerExtension({
         let message = "Loading…";
         let pending = false;
         let removed = false;
-
-        const buttons = [
-            ["⏮", "First", () => 0],
-            ["◀", "Previous", () => index - 1],
-            ["▶", "Next", () => index + 1],
-            ["⏭", "Last", () => images.length - 1],
-        ].map(([label, title, next]) => {
-            const button = document.createElement("button");
-            button.type = "button";
-            button.textContent = label;
-            button.title = title;
-            button.setAttribute("aria-label", title);
-            button.addEventListener("click", () => {
-                index = next();
-                render();
-            });
-            controls.append(button);
-            return button;
-        });
 
         image.addEventListener("wheel", event => {
             if (event.ctrlKey || !event.deltaY || !images.length) return;
@@ -71,8 +64,6 @@ app.registerExtension({
                 ? (index + 1) + " / " + images.length + " · " + current.name
                 : message;
             status.title = status.textContent;
-            buttons[0].disabled = buttons[1].disabled = !current || index === 0;
-            buttons[2].disabled = buttons[3].disabled = !current || index === images.length - 1;
         }
 
         async function refresh() {
