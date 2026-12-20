@@ -7,7 +7,7 @@ app.registerExtension({
     nodeCreated(node) {
         if (node.comfyClass !== "YANPQuickGallery") return;
         const directory = node.widgets.find(widget => widget.name === "directory");
-        directory.label = "sub folder";
+        directory.label = "subfolder";
         const padding = 6;
         function addSpacer(name, index) {
             const spacer = node.addCustomWidget({
