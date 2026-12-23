@@ -138,10 +138,20 @@ app.registerExtension({
                 strength_model: round(r.model.value),
                 strength_clip: round(r.clip.value),
             }));
-            const sync = () => {
+            // The API prompt must contain the live rows, even when a widget
+            // renderer has changed a value without calling its callback.
+            // ComfyUI keys its execution cache on the serialized inputs.
+            if (dataWidget) {
+                dataWidget.options.serialize = true;
+                dataWidget.serializeValue = () => JSON.stringify(state());
+            }
+            const writeState = () => {
                 const value = state();
                 if (dataWidget) dataWidget.value = JSON.stringify(value);
                 (this.properties ??= {}).yanpLoraRows = value;
+            };
+            const sync = () => {
+                writeState();
                 dirty();
             };
             const labels = () => {
@@ -178,6 +188,7 @@ app.registerExtension({
                 if (save) sync();
             };
             this._yanpGetRows = state;
+            this._yanpSyncRows = writeState;
             this._yanpRestoreRows = values => {
                 const old = new Set(this._yanpRows.flatMap(r => Object.values(r)));
                 this.widgets = (this.widgets || []).filter(w => !old.has(w));
@@ -241,6 +252,7 @@ app.registerExtension({
         };
         proto.onSerialize = function (info, ...args) {
             this._yanpCaptureLabels?.();
+            this._yanpSyncRows?.();
             const result = original.serialized?.call(this, info, ...args);
             delete info.widgets_values;
             info.properties ??= {};

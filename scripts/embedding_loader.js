@@ -28,6 +28,12 @@ app.registerExtension({
                 dataWidget.hidden = true;
                 dataWidget.options = dataWidget.options || {};
                 dataWidget.options.hidden = true;
+                dataWidget.options.serialize = true;
+                // Read the current row values at API-prompt serialization;
+                // do not rely on every renderer invoking its callbacks.
+                dataWidget.serializeValue = () => this._yanpGetEmbeddingState
+                    ? JSON.stringify(this._yanpGetEmbeddingState())
+                    : dataWidget.value;
                 dataWidget.computeSize = () => [0, -4];
 
                 for (const key of ["element", "inputEl"]) {
@@ -192,7 +198,7 @@ app.registerExtension({
                     position: row.Position.value,
                 }));
 
-            const sync = () => {
+            const writeState = () => {
                 const state = getState();
                 const serialized = JSON.stringify(state);
 
@@ -202,7 +208,10 @@ app.registerExtension({
 
                 this.properties ??= {};
                 this.properties.embeddingLoaderState = state;
+            };
 
+            const sync = () => {
+                writeState();
                 this.setDirtyCanvas?.(true, true);
                 app.graph?.setDirtyCanvas?.(true, true);
             };
@@ -348,6 +357,7 @@ app.registerExtension({
 
             this._yanpRestoreEmbeddingState = restoreState;
             this._yanpGetEmbeddingState = getState;
+            this._yanpSyncEmbeddingState = writeState;
 
             // Embeddings have their own position selector in each row.
             const addEmbeddingButton = this.addWidget("button", "+ Add Embedding", null, () => addRow());
@@ -432,6 +442,7 @@ app.registerExtension({
         };
 
         nodeType.prototype.onSerialize = function (data) {
+            this._yanpSyncEmbeddingState?.();
             const result = onSerialize?.apply(this, arguments);
 
             data.properties ??= {};
