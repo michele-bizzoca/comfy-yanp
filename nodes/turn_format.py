@@ -40,13 +40,13 @@ class TurnFormat:
 
     def turn_format(self, width, height, megapixels, pixel_tolerance, alignment=8):
         if width <= 0 or height <= 0 or pixel_tolerance < 0:
-            raise ValueError("Turn Format requires positive dimensions and nonnegative tolerance.")
+            raise ValueError("Perturb Format requires positive dimensions and nonnegative tolerance.")
         if alignment < 1:
-            raise ValueError("Turn Format requires an alignment of at least one pixel.")
+            raise ValueError("Perturb Format requires an alignment of at least one pixel.")
 
         area = Fraction(str(megapixels)) * 1024 ** 2
         if area <= 0:
-            raise ValueError("Turn Format requires a positive megapixel target.")
+            raise ValueError("Perturb Format requires a positive megapixel target.")
 
         min_width, max_width = self._side_bounds(area * width / height, pixel_tolerance, alignment)
         min_height, max_height = self._side_bounds(area * height / width, pixel_tolerance, alignment)
@@ -62,9 +62,9 @@ class TurnFormat:
                     best = candidate
 
         if best is None:
-            raise ValueError("Turn Format: no dimensions meet the target. Increase pixel tolerance.")
+            raise ValueError("Perturb Format: no dimensions meet the target. Increase pixel tolerance.")
         return best[1], best[2]
 
 
 NODE_CLASS_MAPPINGS = {"TurnFormat": TurnFormat}
-NODE_DISPLAY_NAME_MAPPINGS = {"TurnFormat": "Turn Format"}
+NODE_DISPLAY_NAME_MAPPINGS = {"TurnFormat": "Perturb Format"}
