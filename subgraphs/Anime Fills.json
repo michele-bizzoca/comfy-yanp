@@ -78,7 +78,8 @@
             "name": "image",
             "type": "IMAGE",
             "linkIds": [
-              6390
+              6390,
+              7041
             ],
             "label": "Input",
             "pos": [
@@ -361,7 +362,6 @@
                 "name": "IMAGE",
                 "type": "IMAGE",
                 "links": [
-                  7041,
                   7042
                 ]
               }
@@ -698,7 +698,7 @@
           },
           {
             "id": 7041,
-            "origin_id": 2092,
+            "origin_id": -10,
             "origin_slot": 0,
             "target_id": 2203,
             "target_slot": 0,
