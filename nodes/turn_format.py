@@ -10,7 +10,7 @@ class TurnFormat:
     RETURN_TYPES = ("INT", "INT")
     RETURN_NAMES = ("width", "height")
     DESCRIPTION = (
-        "Finds the smallest area strictly above the target with sides divisible by px_alignment. "
+        "Finds the smallest area strictly above the target with sides divisible by px Alignment. "
         "Tolerance is the maximum pixel difference per side from the ideal dimensions "
         "at the target area and original aspect ratio. One Mpx is 1024 x 1024 pixels."
     )
@@ -25,7 +25,7 @@ class TurnFormat:
                 "pixel_tolerance": ("INT", {"default": 64, "min": 0, "display_name": "px Tolerance"}),
             },
             "optional": {
-                "alignment": ("INT", {"default": 64, "min": 1, "display_name": "px_alignment"}),
+                "alignment": ("INT", {"default": 64, "min": 1, "display_name": "px Alignment"}),
             },
         }
 
