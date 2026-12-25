@@ -16,19 +16,19 @@
       "mode": 0,
       "inputs": [
         {
-          "label": "Input One",
+          "label": "input_1",
           "name": "input",
           "type": "*",
           "link": null
         },
         {
-          "label": "Input Two",
+          "label": "input_2",
           "name": "input_1",
           "type": "*",
           "link": null
         },
         {
-          "label": "Enable",
+          "label": "enable",
           "name": "value",
           "type": "*",
           "link": null
@@ -113,8 +113,7 @@
             "pos": [
               8683.04060752375,
               -428.93976799744144
-            ],
-            "label": "Enable"
+            ]
           }
         ],
         "outputs": [],
