@@ -10,7 +10,8 @@ class TurnFormat:
     RETURN_TYPES = ("INT", "INT")
     RETURN_NAMES = ("width", "height")
     DESCRIPTION = (
-        "Finds the smallest area strictly above the target with sides divisible by px Alignment. "
+        "Finds the closest aspect ratio strictly above the target area with sides divisible by px Alignment. "
+        "Ties favor the smallest area. "
         "Tolerance is the maximum pixel difference per side from the ideal dimensions "
         "at the target area and original aspect ratio. One Mpx is 1024 x 1024 pixels."
     )
@@ -52,18 +53,25 @@ class TurnFormat:
         min_height, max_height = self._side_bounds(area * height / width, pixel_tolerance, alignment)
 
         best = None
+        original_ratio = Fraction(width, height)
         for out_width in range(min_width, max_width + 1, alignment):
-            # For each width, only the smallest feasible height can win.
             above_target = (area // (out_width * alignment) + 1) * alignment
-            out_height = max(min_height, above_target)
-            if out_height <= max_height:
-                candidate = (out_width * out_height, out_width, out_height)
+            first_height = max(min_height, above_target)
+            if first_height > max_height:
+                continue
+
+            # Ratio error is monotonic on either side of the exact-ratio height.
+            floor_height = (out_width * height // (width * alignment)) * alignment
+            for near_height in (floor_height, floor_height + alignment):
+                out_height = max(first_height, min(max_height, near_height))
+                ratio_error = abs(Fraction(out_width, out_height) - original_ratio)
+                candidate = (ratio_error, out_width * out_height, out_width, out_height)
                 if best is None or candidate < best:
                     best = candidate
 
         if best is None:
             raise ValueError("Perturb Format: no dimensions meet the target. Increase pixel tolerance.")
-        return best[1], best[2]
+        return best[2], best[3]
 
 
 NODE_CLASS_MAPPINGS = {"TurnFormat": TurnFormat}
