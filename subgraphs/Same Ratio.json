@@ -1,15 +1,15 @@
 {
   "nodes": [
     {
-      "id": 2491,
+      "id": 2492,
       "type": "3b5169b4-92a0-4e38-bca4-350029e500d9",
       "pos": [
-        8687.73271963239,
-        -530.0007135951316
+        8532.270569356622,
+        -368.322020078656
       ],
       "size": [
-        147.1660651112852,
-        50.36446392198354
+        140,
+        66
       ],
       "flags": {},
       "order": 0,
@@ -26,10 +26,15 @@
           "name": "input_1",
           "type": "*",
           "link": null
+        },
+        {
+          "label": "Enable",
+          "name": "value",
+          "type": "*",
+          "link": null
         }
       ],
       "outputs": [],
-      "title": "Same Ratio",
       "properties": {
         "previewExposures": [],
         "category": "YANP/Other"
@@ -46,11 +51,11 @@
         "version": 1,
         "state": {
           "lastGroupId": 133,
-          "lastNodeId": 2491,
-          "lastLinkId": 7518,
+          "lastNodeId": 2495,
+          "lastLinkId": 7522,
           "lastRerouteId": 7
         },
-        "revision": 0,
+        "revision": 1,
         "config": {},
         "name": "Same Ratio",
         "inputNode": {
@@ -59,7 +64,7 @@
             8579.04060752375,
             -492.93976799744144,
             128,
-            88
+            108
           ]
         },
         "outputNode": {
@@ -79,11 +84,11 @@
             "linkIds": [
               7517
             ],
+            "label": "Input One",
             "pos": [
               8683.04060752375,
               -468.93976799744144
-            ],
-            "label": "Input One"
+            ]
           },
           {
             "id": "4da76567-8492-4e0b-8848-05bb83471d69",
@@ -92,11 +97,24 @@
             "linkIds": [
               7518
             ],
+            "label": "Input Two",
             "pos": [
               8683.04060752375,
               -448.93976799744144
+            ]
+          },
+          {
+            "id": "f512f8ea-b5c9-414c-9173-8a7fc03a2a8d",
+            "name": "value",
+            "type": "*",
+            "linkIds": [
+              7519
             ],
-            "label": "Input Two"
+            "pos": [
+              8683.04060752375,
+              -428.93976799744144
+            ],
+            "label": "Enable"
           }
         ],
         "outputs": [],
@@ -106,22 +124,22 @@
             "id": 2490,
             "type": "YANP_Assert",
             "pos": [
-              9226.362283753591,
-              -500.8932124178065
+              9399.028312876228,
+              -484.9646216006573
             ],
             "size": [
               210,
               88
             ],
             "flags": {},
-            "order": 3,
+            "order": 4,
             "mode": 0,
             "inputs": [
               {
                 "localized_name": "condition",
                 "name": "condition",
                 "type": "BOOLEAN",
-                "link": 7516
+                "link": 7522
               },
               {
                 "localized_name": "message",
@@ -153,10 +171,10 @@
             ],
             "size": [
               210,
-              168
+              188
             ],
             "flags": {},
-            "order": 2,
+            "order": 3,
             "mode": 0,
             "inputs": [
               {
@@ -173,33 +191,33 @@
                 "link": 7513
               },
               {
-                "localized_name": "expression",
-                "name": "expression",
-                "type": "STRING",
-                "widget": {
-                  "name": "expression"
-                },
-                "link": 7514
-              },
-              {
                 "localized_name": "c",
                 "name": "values.c",
                 "shape": 7,
                 "type": "FLOAT,INT,BOOLEAN",
-                "link": 7515
+                "link": 7514
               },
               {
                 "localized_name": "d",
                 "name": "values.d",
                 "shape": 7,
                 "type": "FLOAT,INT,BOOLEAN",
-                "link": null
+                "link": 7515
               },
               {
                 "localized_name": "e",
                 "name": "values.e",
                 "shape": 7,
                 "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
                 "link": null
               }
             ],
@@ -221,7 +239,7 @@
                 "name": "BOOL",
                 "type": "BOOLEAN",
                 "links": [
-                  7516
+                  7521
                 ]
               }
             ],
@@ -247,7 +265,7 @@
               86
             ],
             "flags": {},
-            "order": 0,
+            "order": 1,
             "mode": 0,
             "inputs": [
               {
@@ -303,7 +321,7 @@
               86
             ],
             "flags": {},
-            "order": 1,
+            "order": 2,
             "mode": 0,
             "inputs": [
               {
@@ -346,17 +364,111 @@
             "properties": {
               "Node name for S&R": "YANPGetFormat"
             }
+          },
+          {
+            "id": 2494,
+            "type": "ComfyNotNode",
+            "pos": [
+              9037.313942870043,
+              -281.7480901681139
+            ],
+            "size": [
+              140,
+              26
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "*",
+                "link": 7519
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  7520
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyNotNode"
+            }
+          },
+          {
+            "id": 2495,
+            "type": "ComfyOrNode",
+            "pos": [
+              9236.178562770023,
+              -463.3340888157854
+            ],
+            "size": [
+              140.48571395874023,
+              66
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value0",
+                "name": "values.value0",
+                "type": "*",
+                "link": 7521
+              },
+              {
+                "localized_name": "value1",
+                "name": "values.value1",
+                "shape": 7,
+                "type": "*",
+                "link": 7520
+              },
+              {
+                "localized_name": "value2",
+                "name": "values.value2",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  7522
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyOrNode"
+            }
           }
         ],
         "groups": [],
         "links": [
           {
-            "id": 7516,
-            "origin_id": 2489,
-            "origin_slot": 2,
-            "target_id": 2490,
+            "id": 7517,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2487,
             "target_slot": 0,
-            "type": "BOOLEAN"
+            "type": "*"
+          },
+          {
+            "id": 7518,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2488,
+            "target_slot": 0,
+            "type": "*"
           },
           {
             "id": 7512,
@@ -375,14 +487,6 @@
             "type": "INT"
           },
           {
-            "id": 7514,
-            "origin_id": 2488,
-            "origin_slot": 0,
-            "target_id": 2489,
-            "target_slot": 2,
-            "type": "INT"
-          },
-          {
             "id": 7515,
             "origin_id": 2488,
             "origin_slot": 1,
@@ -391,20 +495,44 @@
             "type": "INT"
           },
           {
-            "id": 7517,
-            "origin_id": -10,
+            "id": 7514,
+            "origin_id": 2488,
             "origin_slot": 0,
-            "target_id": 2487,
+            "target_id": 2489,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 7519,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 2494,
             "target_slot": 0,
             "type": "*"
           },
           {
-            "id": 7518,
-            "origin_id": -10,
-            "origin_slot": 1,
-            "target_id": 2488,
+            "id": 7520,
+            "origin_id": 2494,
+            "origin_slot": 0,
+            "target_id": 2495,
+            "target_slot": 1,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 7521,
+            "origin_id": 2489,
+            "origin_slot": 2,
+            "target_id": 2495,
             "target_slot": 0,
-            "type": "*"
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 7522,
+            "origin_id": 2495,
+            "origin_slot": 0,
+            "target_id": 2490,
+            "target_slot": 0,
+            "type": "BOOLEAN"
           }
         ],
         "extra": {
@@ -415,8 +543,8 @@
     ]
   },
   "id": "3b5169b4-92a0-4e38-bca4-350029e500d9",
-  "revision": 0,
-  "last_node_id": 2491,
+  "revision": 1,
+  "last_node_id": 2492,
   "last_link_id": 0,
   "version": 0.4,
   "config": {},
