@@ -37,7 +37,6 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 |---|---|
 | **Anime Lines** | Extract anime line masks with adjustable expansion. |
 | **Anime Fills** | Extract flat color regions by removing line art. |
-| **Get Format** | Retrieve image or mask dimensions and edge lengths. |
 | **Apply Contour Mask** | Overlay masked regions with a selected color. |
 | **Apply Foreground Mask** | Composite a foreground onto a selected background. |
 
