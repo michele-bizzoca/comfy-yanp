@@ -22,10 +22,10 @@ class TurnFormat:
                 "width": ("INT", {"min": 1, "forceInput": True}),
                 "height": ("INT", {"min": 1, "forceInput": True}),
                 "megapixels": ("FLOAT", {"default": 1.0, "min": 0.001, "step": 0.001}),
-                "pixel_tolerance": ("INT", {"default": 8, "min": 0}),
+                "pixel_tolerance": ("INT", {"default": 16, "min": 0}),
             },
             "optional": {
-                "alignment": ("INT", {"default": 8, "min": 1, "display_name": "Pixel Alignment"}),
+                "alignment": ("INT", {"default": 64, "min": 1, "display_name": "Pixel Alignment"}),
             },
         }
 
@@ -38,7 +38,7 @@ class TurnFormat:
         high = ((floor_side + tolerance) // alignment) * alignment
         return low, high
 
-    def turn_format(self, width, height, megapixels, pixel_tolerance, alignment=8):
+    def turn_format(self, width, height, megapixels, pixel_tolerance, alignment=64):
         if width <= 0 or height <= 0 or pixel_tolerance < 0:
             raise ValueError("Perturb Format requires positive dimensions and nonnegative tolerance.")
         if alignment < 1:
