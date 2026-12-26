@@ -5,7 +5,7 @@ from math import isqrt
 
 
 class TurnFormat:
-    CATEGORY = "YANP/Images"
+    CATEGORY = "YANP/Other"
     FUNCTION = "turn_format"
     RETURN_TYPES = ("INT", "INT")
     RETURN_NAMES = ("width", "height")

@@ -259,7 +259,7 @@
           },
           {
             "id": 2040,
-            "type": "INPAINT_MaskedFill",
+            "type": "YANPTelea",
             "pos": [
               7302.881251400142,
               1724.8533490253324
@@ -283,24 +283,6 @@
                 "name": "mask",
                 "type": "MASK",
                 "link": 7152
-              },
-              {
-                "localized_name": "fill",
-                "name": "fill",
-                "type": "COMBO",
-                "widget": {
-                  "name": "fill"
-                },
-                "link": null
-              },
-              {
-                "localized_name": "falloff",
-                "name": "falloff",
-                "type": "INT",
-                "widget": {
-                  "name": "falloff"
-                },
-                "link": null
               }
             ],
             "outputs": [
@@ -314,16 +296,9 @@
               }
             ],
             "properties": {
-              "Node name for S&R": "INPAINT_MaskedFill"
+              "Node name for S&R": "YANPTelea"
             },
-            "widgets_values": [
-              "telea",
-              0
-            ],
-            "widgets_values_named": {
-              "fill": "telea",
-              "falloff": 0
-            }
+            "widgets_values": []
           },
           {
             "id": 2092,
