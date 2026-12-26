@@ -121,7 +121,7 @@
         "nodes": [
           {
             "id": 2490,
-            "type": "YANPSameRatioCheck",
+            "type": "YANPSameFormatCheck",
             "pos": [
               9399.028312876228,
               -484.9646216006573
@@ -151,14 +151,23 @@
                 "widget": {
                   "name": "enable"
                 }
+              },
+              {
+                "name": "Ratio",
+                "type": "BOOLEAN",
+                "link": null,
+                "widget": {
+                  "name": "Ratio"
+                }
               }
             ],
             "outputs": [],
             "properties": {
-              "Node name for S&R": "YANPSameRatioCheck"
+              "Node name for S&R": "YANPSameFormatCheck"
             },
             "widgets_values": [
-              false
+              false,
+              true
             ]
           }
         ],

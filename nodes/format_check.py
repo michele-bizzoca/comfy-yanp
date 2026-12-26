@@ -42,21 +42,14 @@ class _FormatCheck:
         dimensions = YANPGetFormat()
         width_one, height_one, *_ = dimensions.get_format(input_one)
         width_two, height_two, *_ = dimensions.get_format(input_two)
-        matches = SameRatioCheck.matches if Ratio else self.matches
-        if not matches(width_one, height_one, width_two, height_two):
+        matches = (width_one * height_two == height_one * width_two
+                   if Ratio else (width_one, height_one) == (width_two, height_two))
+        if not matches:
             raise ValueError(
                 f"{'Same Ratio' if Ratio else self.TITLE}: {width_one} × {height_one} and "
                 f"{width_two} × {height_two} do not match."
             )
         return ()
-
-
-class SameRatioCheck(_FormatCheck):
-    TITLE = "Same Ratio"
-
-    @staticmethod
-    def matches(w1, h1, w2, h2):
-        return w1 * h2 == h1 * w2
 
 
 class SameFormatCheck(_FormatCheck):
@@ -68,16 +61,10 @@ class SameFormatCheck(_FormatCheck):
         inputs["optional"]["Ratio"] = ("BOOLEAN", {"default": False})
         return inputs
 
-    @staticmethod
-    def matches(w1, h1, w2, h2):
-        return (w1, h1) == (w2, h2)
-
 
 NODE_CLASS_MAPPINGS = {
-    "YANPSameRatioCheck": SameRatioCheck,
     "YANPSameFormatCheck": SameFormatCheck,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANPSameRatioCheck": "Same Ratio Check",
     "YANPSameFormatCheck": "Same Format",
 }
