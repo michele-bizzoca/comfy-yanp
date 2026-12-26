@@ -17,7 +17,9 @@ class YANPGetFormat:
     @classmethod
     def VALIDATE_INPUTS(cls, input_types):
         input_type = input_types.get("input")
-        if input_type in ("IMAGE", "MASK", "*"):
+        # Native If/Else Switch exposes MatchType to backend validation,
+        # even when its selected runtime value is an image or mask.
+        if input_type in ("IMAGE", "MASK", "*", "COMFY_MATCHTYPE_V3"):
             return True
         return "Get Format expects an IMAGE or MASK input."
 
