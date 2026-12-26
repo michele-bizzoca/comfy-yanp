@@ -24,7 +24,7 @@ class _FormatCheck:
     def VALIDATE_INPUTS(cls, input_types):
         return True
 
-    def check_lazy_status(self, enable, input_one=None, input_two=None):
+    def check_lazy_status(self, enable, input_one=None, input_two=None, Ratio=False):
         if not enable:
             return []
         return [
@@ -33,7 +33,7 @@ class _FormatCheck:
             if value is None
         ]
 
-    def check(self, enable, input_one=None, input_two=None):
+    def check(self, enable, input_one=None, input_two=None, Ratio=False):
         if not enable:
             return ()
         if input_one is None or input_two is None:
@@ -42,9 +42,10 @@ class _FormatCheck:
         dimensions = YANPGetFormat()
         width_one, height_one, *_ = dimensions.get_format(input_one)
         width_two, height_two, *_ = dimensions.get_format(input_two)
-        if not self.matches(width_one, height_one, width_two, height_two):
+        matches = SameRatioCheck.matches if Ratio else self.matches
+        if not matches(width_one, height_one, width_two, height_two):
             raise ValueError(
-                f"{self.TITLE}: {width_one} × {height_one} and "
+                f"{'Same Ratio' if Ratio else self.TITLE}: {width_one} × {height_one} and "
                 f"{width_two} × {height_two} do not match."
             )
         return ()
@@ -61,6 +62,12 @@ class SameRatioCheck(_FormatCheck):
 class SameFormatCheck(_FormatCheck):
     TITLE = "Same Format"
 
+    @classmethod
+    def INPUT_TYPES(cls):
+        inputs = super().INPUT_TYPES()
+        inputs["optional"]["Ratio"] = ("BOOLEAN", {"default": False})
+        return inputs
+
     @staticmethod
     def matches(w1, h1, w2, h2):
         return (w1, h1) == (w2, h2)
@@ -72,5 +79,5 @@ NODE_CLASS_MAPPINGS = {
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
     "YANPSameRatioCheck": "Same Ratio Check",
-    "YANPSameFormatCheck": "Same Format Check",
+    "YANPSameFormatCheck": "Same Format",
 }

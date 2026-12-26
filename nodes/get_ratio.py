@@ -1,6 +1,6 @@
 """Read the reduced aspect ratio of an image or mask."""
 
-from math import gcd
+from .identity import ANY
 
 from .get_format import YANPGetFormat
 
@@ -11,12 +11,13 @@ class YANPGetRatio(YANPGetFormat):
     RETURN_TYPES = ("INT", "INT")
     RETURN_NAMES = ("width", "height")
 
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {"input": (ANY, {"forceInput": True})}}
+
     def get_ratio(self, input):
-        width, height, _, _ = self.get_format(input)
-        if width <= 0 or height <= 0:
-            raise ValueError("Get Ratio requires positive spatial dimensions.")
-        divisor = gcd(width, height)
-        return (width // divisor, height // divisor)
+        return self.get_format(input, Ratio=True)[:2]
+
 
 
 NODE_CLASS_MAPPINGS = {"YANPGetRatio": YANPGetRatio}

@@ -1,5 +1,7 @@
 """Read the spatial dimensions of an image or mask."""
 
+from math import gcd
+
 from .identity import ANY
 
 
@@ -12,7 +14,10 @@ class YANPGetFormat:
 
     @classmethod
     def INPUT_TYPES(cls):
-        return {"required": {"input": (ANY, {"forceInput": True})}}
+        return {
+            "required": {"input": (ANY, {"forceInput": True})},
+            "optional": {"Ratio": ("BOOLEAN", {"default": False})},
+        }
 
     @classmethod
     def VALIDATE_INPUTS(cls, input_types):
@@ -23,7 +28,7 @@ class YANPGetFormat:
             return True
         return "Get Format expects an IMAGE or MASK input."
 
-    def get_format(self, input):
+    def get_format(self, input, Ratio=False):
         shape = getattr(input, "shape", ())
         if len(shape) == 4:
             # IMAGE uses [batch, height, width, channels].
@@ -33,6 +38,12 @@ class YANPGetFormat:
             height, width = shape[-2:]
         else:
             raise ValueError("Get Format expects a ComfyUI image or mask tensor.")
+        if Ratio:
+            if width <= 0 or height <= 0:
+                raise ValueError("Get Format requires positive dimensions in Ratio mode.")
+            divisor = gcd(width, height)
+            width //= divisor
+            height //= divisor
         return (width, height, min(width, height), max(width, height))
 
 
