@@ -1,0 +1,553 @@
+{
+  "nodes": [
+    {
+      "id": 2492,
+      "type": "4a2687e6-28f3-4ad0-865f-1e5d99217406",
+      "pos": [
+        8532.270569356622,
+        -368.322020078656
+      ],
+      "size": [
+        140,
+        66
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "label": "input_1",
+          "name": "input",
+          "type": "*",
+          "link": null
+        },
+        {
+          "label": "input_2",
+          "name": "input_1",
+          "type": "*",
+          "link": null
+        },
+        {
+          "label": "enable",
+          "name": "value",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "previewExposures": [],
+        "category": "YANP/Other"
+      },
+      "title": "Same Format"
+    }
+  ],
+  "groups": [],
+  "reroutes": [],
+  "links": [],
+  "definitions": {
+    "subgraphs": [
+      {
+        "id": "4a2687e6-28f3-4ad0-865f-1e5d99217406",
+        "version": 1,
+        "state": {
+          "lastGroupId": 133,
+          "lastNodeId": 2495,
+          "lastLinkId": 7522,
+          "lastRerouteId": 7
+        },
+        "revision": 1,
+        "config": {},
+        "name": "Same Format",
+        "inputNode": {
+          "id": -10,
+          "bounding": [
+            8579.04060752375,
+            -492.93976799744144,
+            128,
+            108
+          ]
+        },
+        "outputNode": {
+          "id": -20,
+          "bounding": [
+            9496.362283753591,
+            -492.93976799744144,
+            128,
+            48
+          ]
+        },
+        "inputs": [
+          {
+            "id": "2f1d3771-767c-4a31-a272-f57a70e5a70d",
+            "name": "input",
+            "type": "*",
+            "linkIds": [
+              7517
+            ],
+            "label": "Input One",
+            "pos": [
+              8683.04060752375,
+              -468.93976799744144
+            ]
+          },
+          {
+            "id": "4da76567-8492-4e0b-8848-05bb83471d69",
+            "name": "input_1",
+            "type": "*",
+            "linkIds": [
+              7518
+            ],
+            "label": "Input Two",
+            "pos": [
+              8683.04060752375,
+              -448.93976799744144
+            ]
+          },
+          {
+            "id": "f512f8ea-b5c9-414c-9173-8a7fc03a2a8d",
+            "name": "value",
+            "type": "*",
+            "linkIds": [
+              7519
+            ],
+            "pos": [
+              8683.04060752375,
+              -428.93976799744144
+            ]
+          }
+        ],
+        "outputs": [],
+        "widgets": [],
+        "nodes": [
+          {
+            "id": 2490,
+            "type": "YANP_Assert",
+            "pos": [
+              9399.028312876228,
+              -484.9646216006573
+            ],
+            "size": [
+              210,
+              88
+            ],
+            "flags": {},
+            "order": 4,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "condition",
+                "name": "condition",
+                "type": "BOOLEAN",
+                "link": 7522
+              },
+              {
+                "localized_name": "message",
+                "name": "message",
+                "type": "STRING",
+                "widget": {
+                  "name": "message"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [],
+            "properties": {
+              "Node name for S&R": "YANP_Assert"
+            },
+            "widgets_values": [
+              "Same Format: inputs must have identical width and height."
+            ],
+            "widgets_values_named": {
+              "message": "Same Format: inputs must have identical width and height."
+            }
+          },
+          {
+            "id": 2489,
+            "type": "ComfyMathExpression",
+            "pos": [
+              8968.38573924888,
+              -525.974327838458
+            ],
+            "size": [
+              210,
+              188
+            ],
+            "flags": {},
+            "order": 3,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "a",
+                "name": "values.a",
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 7512
+              },
+              {
+                "localized_name": "b",
+                "name": "values.b",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 7513
+              },
+              {
+                "localized_name": "c",
+                "name": "values.c",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 7514
+              },
+              {
+                "localized_name": "d",
+                "name": "values.d",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": 7515
+              },
+              {
+                "localized_name": "e",
+                "name": "values.e",
+                "shape": 7,
+                "type": "FLOAT,INT,BOOLEAN",
+                "link": null
+              },
+              {
+                "localized_name": "expression",
+                "name": "expression",
+                "type": "STRING",
+                "widget": {
+                  "name": "expression"
+                },
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "FLOAT",
+                "name": "FLOAT",
+                "type": "FLOAT",
+                "links": null
+              },
+              {
+                "localized_name": "INT",
+                "name": "INT",
+                "type": "INT",
+                "links": null
+              },
+              {
+                "localized_name": "BOOL",
+                "name": "BOOL",
+                "type": "BOOLEAN",
+                "links": [
+                  7521
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyMathExpression"
+            },
+            "widgets_values": [
+              "(a == c) * (b == d)"
+            ],
+            "widgets_values_named": {
+              "expression": "(a == c) * (b == d)"
+            }
+          },
+          {
+            "id": 2487,
+            "type": "YANPGetFormat",
+            "pos": [
+              8767.04060752375,
+              -566.1120490424397
+            ],
+            "size": [
+              140,
+              86
+            ],
+            "flags": {},
+            "order": 1,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "input",
+                "name": "input",
+                "type": "*",
+                "link": 7517
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  7512
+                ]
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  7513
+                ]
+              },
+              {
+                "localized_name": "short",
+                "name": "short",
+                "type": "INT",
+                "links": null
+              },
+              {
+                "localized_name": "long",
+                "name": "long",
+                "type": "INT",
+                "links": null
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "YANPGetFormat"
+            }
+          },
+          {
+            "id": 2488,
+            "type": "YANPGetFormat",
+            "pos": [
+              8769.955398263917,
+              -427.7674869524431
+            ],
+            "size": [
+              140,
+              86
+            ],
+            "flags": {},
+            "order": 2,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "input",
+                "name": "input",
+                "type": "*",
+                "link": 7518
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "width",
+                "name": "width",
+                "type": "INT",
+                "links": [
+                  7514
+                ]
+              },
+              {
+                "localized_name": "height",
+                "name": "height",
+                "type": "INT",
+                "links": [
+                  7515
+                ]
+              },
+              {
+                "localized_name": "short",
+                "name": "short",
+                "type": "INT",
+                "links": []
+              },
+              {
+                "localized_name": "long",
+                "name": "long",
+                "type": "INT",
+                "links": []
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "YANPGetFormat"
+            }
+          },
+          {
+            "id": 2494,
+            "type": "ComfyNotNode",
+            "pos": [
+              9037.313942870043,
+              -281.7480901681139
+            ],
+            "size": [
+              140,
+              26
+            ],
+            "flags": {},
+            "order": 5,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value",
+                "name": "value",
+                "type": "*",
+                "link": 7519
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  7520
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyNotNode"
+            }
+          },
+          {
+            "id": 2495,
+            "type": "ComfyOrNode",
+            "pos": [
+              9236.178562770023,
+              -463.3340888157854
+            ],
+            "size": [
+              140.48571395874023,
+              66
+            ],
+            "flags": {},
+            "order": 0,
+            "mode": 0,
+            "inputs": [
+              {
+                "localized_name": "value0",
+                "name": "values.value0",
+                "type": "*",
+                "link": 7521
+              },
+              {
+                "localized_name": "value1",
+                "name": "values.value1",
+                "shape": 7,
+                "type": "*",
+                "link": 7520
+              },
+              {
+                "localized_name": "value2",
+                "name": "values.value2",
+                "shape": 7,
+                "type": "*",
+                "link": null
+              }
+            ],
+            "outputs": [
+              {
+                "localized_name": "BOOLEAN",
+                "name": "BOOLEAN",
+                "type": "BOOLEAN",
+                "links": [
+                  7522
+                ]
+              }
+            ],
+            "properties": {
+              "Node name for S&R": "ComfyOrNode"
+            }
+          }
+        ],
+        "groups": [],
+        "links": [
+          {
+            "id": 7517,
+            "origin_id": -10,
+            "origin_slot": 0,
+            "target_id": 2487,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 7518,
+            "origin_id": -10,
+            "origin_slot": 1,
+            "target_id": 2488,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 7512,
+            "origin_id": 2487,
+            "origin_slot": 0,
+            "target_id": 2489,
+            "target_slot": 0,
+            "type": "INT"
+          },
+          {
+            "id": 7513,
+            "origin_id": 2487,
+            "origin_slot": 1,
+            "target_id": 2489,
+            "target_slot": 1,
+            "type": "INT"
+          },
+          {
+            "id": 7515,
+            "origin_id": 2488,
+            "origin_slot": 1,
+            "target_id": 2489,
+            "target_slot": 3,
+            "type": "INT"
+          },
+          {
+            "id": 7514,
+            "origin_id": 2488,
+            "origin_slot": 0,
+            "target_id": 2489,
+            "target_slot": 2,
+            "type": "INT"
+          },
+          {
+            "id": 7519,
+            "origin_id": -10,
+            "origin_slot": 2,
+            "target_id": 2494,
+            "target_slot": 0,
+            "type": "*"
+          },
+          {
+            "id": 7520,
+            "origin_id": 2494,
+            "origin_slot": 0,
+            "target_id": 2495,
+            "target_slot": 1,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 7521,
+            "origin_id": 2489,
+            "origin_slot": 2,
+            "target_id": 2495,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          },
+          {
+            "id": 7522,
+            "origin_id": 2495,
+            "origin_slot": 0,
+            "target_id": 2490,
+            "target_slot": 0,
+            "type": "BOOLEAN"
+          }
+        ],
+        "extra": {
+          "category": "YANP/Other"
+        },
+        "category": "YANP/Other",
+        "description": "Checks that both inputs have the same width and height when enabled."
+      }
+    ]
+  },
+  "id": "4a2687e6-28f3-4ad0-865f-1e5d99217406",
+  "revision": 1,
+  "last_node_id": 2492,
+  "last_link_id": 0,
+  "version": 0.4,
+  "config": {},
+  "extra": {}
+}

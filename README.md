@@ -40,6 +40,7 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 | **Apply Contour Mask** | Overlay masked regions with a selected color. |
 | **Apply Foreground Mask** | Composite a foreground onto a selected background. |
 | **Same Ratio** | Check that two images or masks have the same aspect ratio. |
+| **Same Format** | Check that two images or masks have identical width and height when enabled. |
 
 ## External dependencies
 
