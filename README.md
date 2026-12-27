@@ -31,6 +31,10 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 | **Text** | Concat Strings |
 | **Other** | Smart Seed, Stateful Multiline, Upscaler Scale |
 
+### LoRA Loader (conditioning-hooks branch)
+
+The LoRA Loader now produces text only; it does not load LoRA weights or modify MODEL or CLIP. Enable rows and select Before/After per row. Each enabled row emits `(lora:filename:model_strength:clip_strength)`, including the filename extension, and references are comma-separated. An unconnected text input is treated as empty. Up to eight independent text input/output pairs are available, with the same LoRA list applied to each. Existing MODEL/CLIP links must be rewired; these references are intended for a dedicated downstream consumer, not ordinary CLIP encoding.
+
 ## Subgraphs
 
 | Name | Purpose |
