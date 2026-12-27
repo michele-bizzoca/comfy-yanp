@@ -27,7 +27,7 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 | **Circuits** | Blocker, Latch, Multiplexer, Switch |
 | **Images** | Background, CC Alpha Filter, Smart Scale |
 | **Masks** | Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
-| **Loaders** | Embedding Loader, LoRA Loader, LoRA Model Actualizer, LoRA CLIP Actualizer, LoRA Hooks Actualizer |
+| **Loaders** | Embedding Loader, LoRA Loader, LoRA Model Actualizer, LoRA CLIP Actualizer, LoRA Hook Actualizer |
 | **Text** | Concat Strings |
 | **Other** | Smart Seed, Stateful Multiline, Upscaler Scale |
 
@@ -39,7 +39,7 @@ The three actualizers read the same text in order and ignore ordinary prompt tex
 
 - **LoRA Model Actualizer**: MODEL + text → MODEL, applying only model strengths.
 - **LoRA CLIP Actualizer**: CLIP + text → CLIP, applying only CLIP strengths.
-- **LoRA Hooks Actualizer**: CLIP + text → CLIP, using native LoRA hooks for both strengths. Text Encode automatically attaches the MODEL hooks to its conditioning; connect that conditioning to the sampler. Do not separately apply the same LoRAs to the MODEL.
+- **LoRA Hook Actualizer**: CLIP + text → CLIP, using native LoRA hooks for both strengths. Text Encode automatically attaches the MODEL hooks to its conditioning; connect that conditioning to the sampler. Do not separately apply the same LoRAs to the MODEL.
 
 If no applicable LoRA is present, the input is returned unchanged. These nodes consume configuration strings; they do not strip LoRA references from a text prompt.
 
