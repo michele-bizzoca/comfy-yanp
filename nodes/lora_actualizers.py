@@ -78,7 +78,7 @@ class LoraClipActualizer:
         return (clip,)
 
 
-class LoraHooksActualizer:
+class LoraHookActualizer:
     DESCRIPTION = "Builds native LoRA hooks from both strengths and attaches them to CLIP and its resulting conditioning."
     @classmethod
     def INPUT_TYPES(cls):
@@ -107,10 +107,10 @@ class LoraHooksActualizer:
 NODE_CLASS_MAPPINGS = {
     "YANPLoraModelActualizer": LoraModelActualizer,
     "YANPLoraClipActualizer": LoraClipActualizer,
-    "YANPLoraHooksActualizer": LoraHooksActualizer,
+    "YANPLoraHookActualizer": LoraHookActualizer,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
     "YANPLoraModelActualizer": "LoRA Model Actualizer",
     "YANPLoraClipActualizer": "LoRA CLIP Actualizer",
-    "YANPLoraHooksActualizer": "LoRA Hook Actualizer",
+    "YANPLoraHookActualizer": "LoRA Hook Actualizer",
 }
