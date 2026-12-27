@@ -27,13 +27,21 @@ Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
 | **Circuits** | Blocker, Latch, Multiplexer, Switch |
 | **Images** | Background, CC Alpha Filter, Smart Scale |
 | **Masks** | Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
-| **Loaders** | Embedding Loader, LoRA Loader |
+| **Loaders** | Embedding Loader, LoRA Loader, LoRA Model Actualizer, LoRA CLIP Actualizer, LoRA Hooks Actualizer |
 | **Text** | Concat Strings |
 | **Other** | Smart Seed, Stateful Multiline, Upscaler Scale |
 
 ### LoRA Loader (conditioning-hooks branch)
 
 The LoRA Loader now produces text only; it does not load LoRA weights or modify MODEL or CLIP. Enable rows and select Before/After per row. Each enabled row emits `(lora:filename:model_strength:clip_strength)`, including the filename extension, and references are comma-separated. An unconnected text input is treated as empty. Up to eight independent text input/output pairs are available, with the same LoRA list applied to each. Existing MODEL/CLIP links must be rewired; these references are intended for a dedicated downstream consumer, not ordinary CLIP encoding.
+
+The three actualizers read the same text in order and ignore ordinary prompt text:
+
+- **LoRA Model Actualizer**: MODEL + text → MODEL, applying only model strengths.
+- **LoRA CLIP Actualizer**: CLIP + text → CLIP, applying only CLIP strengths.
+- **LoRA Hooks Actualizer**: CLIP + text → CLIP, using native LoRA hooks for both strengths. Text Encode automatically attaches the MODEL hooks to its conditioning; connect that conditioning to the sampler. Do not separately apply the same LoRAs to the MODEL.
+
+If no applicable LoRA is present, the input is returned unchanged. These nodes consume configuration strings; they do not strip LoRA references from a text prompt.
 
 ## Subgraphs
 
