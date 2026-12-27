@@ -1,270 +1,431 @@
 import { app } from "../../scripts/app.js";
 import { api } from "../../scripts/api.js";
 
-// Same socket lifecycle as YANP Embedding Loader: consecutive pairs,
-// one free pair after the last occupied pair, eight pairs maximum.
-const MAX = 8;
-const key = n => `io_${n}`;
-const number = socket => socket?._yanpPortId || Number(/^io_([1-8])$/.exec(socket?.name || "")?.[1]) || 0;
-
 app.registerExtension({
     name: "yanp.loraLoader",
-    async beforeRegisterNodeDef(Node, definition) {
-        if (definition.name !== "YANPLoraLoader") return;
-        const proto = Node.prototype;
-        const original = {
-            created: proto.onNodeCreated,
-            configured: proto.onConfigure,
-            serialized: proto.onSerialize,
-            connection: proto.onConnectionsChange,
-            draw: proto.onDrawForeground,
-        };
 
-        proto.onNodeCreated = function (...args) {
-            const result = original.created?.apply(this, args);
-            this.serialize_widgets = false;
-            this._yanpRows = [];
-            this._yanpRowSerial = 0;
-            this._yanpLoraNames = [];
-            this._yanpPairCount = 1;
-            this._yanpRestoring = false;
-            this._yanpScheduled = false;
+    async beforeRegisterNodeDef(nodeType, nodeData) {
+        if (nodeData.name !== "YANPLoraLoader") return;
 
-            const hide = name => {
-                const widget = this.widgets?.find(w => w.name === name);
-                if (!widget) return null;
-                widget.hidden = true;
-                widget.options ??= {};
-                widget.options.hidden = true;
-                widget.computeSize = () => [0, -4];
-                for (const prop of ["element", "inputEl"])
-                    if (widget[prop]?.style) widget[prop].style.display = "none";
-                return widget;
+        const onNodeCreated = nodeType.prototype.onNodeCreated;
+        const onConfigure = nodeType.prototype.onConfigure;
+        const onSerialize = nodeType.prototype.onSerialize;
+        const onConnectionsChange = nodeType.prototype.onConnectionsChange;
+        const MAX_PAIRS = 8;
+
+        nodeType.prototype.onNodeCreated = function () {
+            const result = onNodeCreated?.apply(this, arguments);
+
+            const hideLoraData = () => {
+                const dataWidget = this.widgets?.find(
+                    widget => widget.name === "loraData"
+                );
+
+                if (!dataWidget) return;
+
+                // Keep the backend value serializable, but hide its UI on both
+                // legacy canvas widgets and the current Vue/widget renderer.
+                dataWidget.hidden = true;
+                dataWidget.options = dataWidget.options || {};
+                dataWidget.options.hidden = true;
+                dataWidget.options.serialize = true;
+                // Read the current row values at API-prompt serialization;
+                // do not rely on every renderer invoking its callbacks.
+                dataWidget.serializeValue = () => this._yanpGetLoraState
+                    ? JSON.stringify(this._yanpGetLoraState())
+                    : dataWidget.value;
+                dataWidget.computeSize = () => [0, -4];
+
+                for (const key of ["element", "inputEl"]) {
+                    const element = dataWidget[key];
+                    if (element?.style) element.style.display = "none";
+                }
+
+                this._yanpLoraDataWidget = dataWidget;
             };
-            const dataWidget = hide("loraData");
-            hide("portOrder"); // Legacy backend field, no longer needed for fixed positions.
 
-            const dirty = () => {
+            hideLoraData();
+
+            requestAnimationFrame(() => {
+                hideLoraData();
+                this.setDirtyCanvas?.(true, true);
+                app.graph?.setDirtyCanvas?.(true, true);
+            });
+
+            this._yanpLoraRows = [];
+            this._yanpLoraNames = [];
+            this._yanpLoraSerial = 0;
+
+            // Show one spare pair. Connecting its input OR output reveals the next.
+            // Disconnecting unused trailing pairs hides them again (max 8).
+            this._yanpPairCount = 1;
+            this._yanpRestoringPairs = false;
+            this._yanpPairsUpdateScheduled = false;
+            // The Python backend advertises eight output slots. Hide unused
+            // sockets on BOTH sides without touching unrelated inputs/widgets.
+            for (let n = MAX_PAIRS; n > 1; n--) {
+                const name = `text_${n}`;
+                const inputIndex = this.inputs?.findIndex(s => s.name === name) ?? -1;
+                const outputIndex = this.outputs?.findIndex(s => s.name === name) ?? -1;
+                if (inputIndex >= 0) this.removeInput(inputIndex);
+                if (outputIndex >= 0) this.removeOutput(outputIndex);
+            }
+
+            const fitMinimumHeight = (initial = false) => {
+                const calculated = this.computeSize?.();
+                if (!calculated) return;
+                const current = this.size ?? calculated;
+                // Fit the initially created node once. Afterwards preserve any
+                // user resize, including during unrelated undo/redo operations.
+                // Only grow if newly added sockets need more room.
+                const width = Math.max(current[0], calculated[0]);
+                const height = initial ? calculated[1] : Math.max(current[1], calculated[1]);
+                if (width !== current[0] || height !== current[1]) {
+                    this.setSize?.([width, height]);
+                    this.setDirtyCanvas?.(true, true);
+                }
+            };
+
+            const updatePairCount = (count) => {
+                count = Math.max(1, Math.min(MAX_PAIRS, Math.trunc(Number(count) || 1)));
+                // Reconcile physical sockets by name, not just the cached count.
+                // Undo/redo and onConfigure can restore/remove sockets independently
+                // of _yanpPairCount; relying on the cache creates empty duplicates.
+                for (let n = MAX_PAIRS; n > count; n--) {
+                    const name = `text_${n}`;
+                    const inputIndex = this.inputs?.findIndex(s => s.name === name) ?? -1;
+                    const outputIndex = this.outputs?.findIndex(s => s.name === name) ?? -1;
+                    if (inputIndex >= 0) this.removeInput(inputIndex);
+                    if (outputIndex >= 0) this.removeOutput(outputIndex);
+                }
+                for (let n = 1; n <= count; n++) {
+                    const name = n === 1 ? "text" : `text_${n}`;
+                    if (!(this.inputs || []).some(s => s.name === name)) this.addInput(name, 'STRING');
+                    if (!(this.outputs || []).some(s => s.name === name)) this.addOutput(name, 'STRING');
+                }
+                this._yanpPairCount = count;
+                this.properties ??= {};
+                this.properties.yanpLoraPairCount = count;
+                fitMinimumHeight();
+                app.graph?.setDirtyCanvas?.(true, true);
+            };
+            const pairIsConnected = (index) => {
+                const name = index === 1 ? 'text' : `text_${index}`;
+                const input = this.inputs?.find(slot => slot.name === name);
+                const output = this.outputs?.find(slot => slot.name === name);
+                return (input?.link != null) || !!output?.links?.length;
+            };
+
+            // Normalize sockets restored from older workflows. Keep any linked
+            // socket, and discard extra *unlinked* copies of the same slot.
+            // Do not remove linked sockets: doing so would destroy user cables.
+            const cleanLegacySockets = () => {
+                let changed = false;
+                for (const side of ["input", "output"]) {
+                    const sockets = () => side === "input" ? (this.inputs || []) : (this.outputs || []);
+                    const linked = slot => side === "input"
+                        ? slot.link != null : (slot.links?.length ?? 0) > 0;
+                    const remove = index => side === "input"
+                        ? this.removeInput(index) : this.removeOutput(index);
+
+                    for (let n = 1; n <= MAX_PAIRS; n++) {
+                        const name = n === 1 ? "text" : `text_${n}`;
+                        const indices = sockets().map((slot, i) => slot.name === name ? i : -1)
+                            .filter(i => i >= 0);
+                        if (indices.length <= 1) continue;
+                        // Prefer the connected occurrence if one exists.
+                        const retained = indices.find(i => linked(sockets()[i])) ?? indices[0];
+                        for (const i of indices.slice().reverse()) {
+                            if (i !== retained && !linked(sockets()[i])) {
+                                remove(i);
+                                changed = true;
+                            }
+                        }
+                    }
+                }
+                return changed;
+            };
+
+            const refreshPairs = () => {
+                if (this._yanpRestoringPairs) return;
+                cleanLegacySockets();
+                let highest = 0;
+                for (let i = 1; i <= MAX_PAIRS; i++) {
+                    if (pairIsConnected(i)) highest = i;
+                }
+                // Removes unused pre-existing trailing pairs as well as new ones.
+                updatePairCount(Math.min(MAX_PAIRS, highest + 1));
+            };
+
+            this._yanpSchedulePairRefresh = () => {
+                if (this._yanpRestoringPairs || this._yanpPairsUpdateScheduled) return;
+                this._yanpPairsUpdateScheduled = true;
+                // Wait for link restoration to complete before pruning sockets.
+                requestAnimationFrame(() => requestAnimationFrame(() => {
+                    this._yanpPairsUpdateScheduled = false;
+                    refreshPairs();
+                }));
+            };
+            this._yanpSetPairCount = updatePairCount;
+            this._yanpGetPairCount = () => this._yanpPairCount;
+
+            const roundStrength = (value) => {
+                const number = Number(value ?? 1.0);
+                return Number.isFinite(number) ? parseFloat(number.toFixed(2)) : 1.0;
+            };
+
+            const getState = () =>
+                this._yanpLoraRows.map(row => ({
+                    enabled: !!row.Enable.value,
+                    name: row.Lora.value || "",
+                    strength_model: roundStrength(row.ModelStrength.value),
+                    strength_clip: roundStrength(row.ClipStrength.value),
+                    position: row.Position.value,
+                }));
+
+            const writeState = () => {
+                const state = getState();
+                const serialized = JSON.stringify(state);
+
+                if (this._yanpLoraDataWidget) {
+                    this._yanpLoraDataWidget.value = serialized;
+                }
+
+                this.properties ??= {};
+                this.properties.yanpLoraRows = state;
+            };
+
+            const sync = () => {
+                writeState();
                 this.setDirtyCanvas?.(true, true);
                 app.graph?.setDirtyCanvas?.(true, true);
             };
-            const fit = () => {
-                const min = this.computeSize?.();
-                if (min && this.size)
-                    this.setSize?.([Math.max(this.size[0], min[0]), Math.max(this.size[1], min[1])]);
-                dirty();
-            };
 
-            // Each socket has a permanent numeric identity. LiteGraph may use
-            // socket.name for Rename; restore the backend key and keep the edit
-            // as the visible label instead. No socket indices are ever sorted.
-            const recognize = (socket, n, side) => {
-                if (!socket) return;
-                socket._yanpPortId = n;
-                const canonical = key(n);
-                const defaultLabel = `I/O ${n}`;
-                const saved = this.properties?.yanpLoraLabels?.[canonical]?.[side];
-                if (socket.name !== canonical && socket.name) {
-                    socket.label = socket.name;
-                } else if (!socket.label || socket.label === canonical ||
-                           socket.label.toLowerCase() === defaultLabel.toLowerCase()) {
-                    socket.label = saved || defaultLabel;
-                }
-                socket.name = canonical;
-                socket.type = "*";
-            };
-            const indexOf = (side, n) => (this[side] || []).findIndex(s => number(s) === n);
-            const get = (side, n) => (this[side] || []).find(s => number(s) === n);
-            const connected = n => get("inputs", n)?.link != null || !!get("outputs", n)?.links?.length;
-
-            // Identical to Embedding Loader's updatePairCount: only trim the
-            // trailing sockets, never move or renumber a connected slot.
-            const setPairs = count => {
-                count = Math.max(1, Math.min(MAX, Math.trunc(count) || 1));
-                for (let n = MAX; n > count; --n) {
-                    let i = indexOf("inputs", n);
-                    if (i >= 0 && !connected(n)) this.removeInput(i);
-                    i = indexOf("outputs", n);
-                    if (i >= 0 && !connected(n)) this.removeOutput(i);
-                }
-                for (let n = 1; n <= count; ++n) {
-                    // The first pair is normally declared by Python, but use
-                    // the same code path as every other pair if it is absent.
-                    if (indexOf("inputs", n) < 0) this.addInput(key(n), "*");
-                    if (indexOf("outputs", n) < 0) this.addOutput(key(n), "*");
-                    recognize(get("inputs", n), n, "inputs");
-                    recognize(get("outputs", n), n, "outputs");
-                }
-                this._yanpPairCount = count;
-                (this.properties ??= {}).yanpLoraPairCount = count;
-                fit();
-            };
-            const refresh = () => {
-                if (this._yanpRestoring) return;
-                // First observe every existing connection, THEN delete unused
-                // trailing pairs. This matters during workflow restoration.
-                let highest = 0;
-                for (let n = 1; n <= MAX; ++n)
-                    if (connected(n)) highest = n;
-                setPairs(Math.min(MAX, highest + 1));
-            };
-            this._yanpSetPairs = setPairs;
-            this._yanpRefresh = refresh;
-            this._yanpSchedule = () => {
-                if (this._yanpRestoring || this._yanpScheduled) return;
-                this._yanpScheduled = true;
-                requestAnimationFrame(() => requestAnimationFrame(() => {
-                    this._yanpScheduled = false;
-                    refresh();
-                }));
-            };
-
-            // The Embedding Loader's initial cleanup, preserving pair 1.
-            for (let n = MAX; n > 1; --n) {
-                let i = indexOf("inputs", n);
-                if (i >= 0) this.removeInput(i);
-                i = indexOf("outputs", n);
-                if (i >= 0) this.removeOutput(i);
-            }
-            setPairs(1);
-
-            const round = value => {
-                const n = Number(value);
-                return Number.isFinite(n) ? Math.round(n * 100) / 100 : 1;
-            };
-            const state = () => this._yanpRows.map(r => ({
-                enabled: !!r.enable.value,
-                name: r.lora.value || "",
-                strength_model: round(r.model.value),
-                strength_clip: round(r.clip.value),
-            }));
-            // The API prompt must contain the live rows, even when a widget
-            // renderer has changed a value without calling its callback.
-            // ComfyUI keys its execution cache on the serialized inputs.
-            if (dataWidget) {
-                dataWidget.options.serialize = true;
-                dataWidget.serializeValue = () => JSON.stringify(state());
-            }
-            const writeState = () => {
-                const value = state();
-                if (dataWidget) dataWidget.value = JSON.stringify(value);
-                (this.properties ??= {}).yanpLoraRows = value;
-            };
-            const sync = () => {
-                writeState();
-                dirty();
-            };
-            const labels = () => {
-                this._yanpRows.forEach((r, i) => {
-                    for (const [widget, title] of [
-                        [r.enable, "Enable"], [r.lora, "LoRA"],
-                        [r.model, "Model Strength"], [r.clip, "CLIP Strength"],
-                        [r.remove, "− Remove"],
-                    ]) widget.label = `${title} ${i + 1}`;
+            const renumberRows = () => {
+                this._yanpLoraRows.forEach((row, index) => {
+                    const number = index + 1;
+                    for (const [key, title] of [
+                        ["Enable", `Enable ${number}`],
+                        ["Lora", `LoRA ${number}`],
+                        ["ModelStrength", `Model Strength ${number}`],
+                        ["ClipStrength", `CLIP Strength ${number}`],
+                        ["Position", `Position ${number}`],
+                        ["Remove", `− Remove ${number}`],
+                    ]) {
+                        // The name is a permanent, unique widget key. Changing it
+                        // or reusing one triggers '#1' on Vue widget registration.
+                        // Only the user-facing label gets renumbered.
+                        row[key].label = title;
+                    }
                 });
-                dirty();
+                this.widgets = [...(this.widgets || [])];
+                this.setDirtyCanvas?.(true, true);
+                app.graph?.setDirtyCanvas?.(true, true);
             };
-            const addRow = (saved = {}, save = true) => {
-                const serial = ++this._yanpRowSerial;
-                const r = {};
-                const name = part => `yanpLora_${serial}_${part}`;
-                r.enable = this.addWidget("toggle", name("enable"), saved.enabled ?? true, sync);
-                r.lora = this.addWidget("combo", name("lora"), saved.name ?? "", sync,
-                    { values: () => [...new Set([...this._yanpLoraNames, r.lora?.value].filter(Boolean))] });
-                r.model = this.addWidget("number", name("model"), round(saved.strength_model ?? 1), sync,
-                    { min: -10, max: 10, step: 0.1, step2: 0.05, precision: 2 });
-                r.clip = this.addWidget("number", name("clip"), round(saved.strength_clip ?? 1), sync,
-                    { min: -10, max: 10, step: 0.1, step2: 0.05, precision: 2 });
-                r.remove = this.addWidget("button", name("remove"), null, () => {
-                    const gone = new Set(Object.values(r));
-                    this.widgets = this.widgets.filter(w => !gone.has(w));
-                    this._yanpRows = this._yanpRows.filter(item => item !== r);
-                    labels();
-                    sync();
+
+            const removeRow = (row) => {
+                const doomed = new Set([
+                    row.Enable,
+                    row.Lora,
+                    row.ModelStrength,
+                    row.ClipStrength,
+                    row.Position,
+                    row.Remove,
+                ]);
+
+                this.widgets = (this.widgets || []).filter(widget => !doomed.has(widget));
+                this._yanpLoraRows = this._yanpLoraRows.filter(candidate => candidate !== row);
+
+                renumberRows();
+                sync();
+
+                requestAnimationFrame(() => {
+                    this.setDirtyCanvas?.(true, true);
+                    app.graph?.setDirtyCanvas?.(true, true);
                 });
-                for (const w of Object.values(r)) (w.options ??= {}).serialize = false;
-                this._yanpRows.push(r);
-                labels();
-                if (save) sync();
             };
-            this._yanpGetRows = state;
-            this._yanpSyncRows = writeState;
-            this._yanpRestoreRows = values => {
-                const old = new Set(this._yanpRows.flatMap(r => Object.values(r)));
-                this.widgets = (this.widgets || []).filter(w => !old.has(w));
-                this._yanpRows = [];
-                for (const row of values) addRow(row, false);
+
+            const addRow = (saved = null, doSync = true) => {
+                const index = this._yanpLoraRows.length + 1;
+                const row = {};
+                // Never recycle widget identifiers, even after removing a row.
+                const serial = ++this._yanpLoraSerial;
+                const widgetKey = (kind) => `yanpLora_${serial}_${kind}`;
+
+                row.Enable = this.addWidget(
+                    "toggle",
+                    widgetKey("Enable"),
+                    saved?.enabled ?? true,
+                    () => sync(),
+                    {
+                        on: "On",
+                        off: "Off",
+                    }
+                );
+
+                row.Lora = this.addWidget(
+                    "combo",
+                    widgetKey("Lora"),
+                    saved?.name ?? "",
+                    () => sync(),
+                    { values: () => [...new Set([...(this._yanpLoraNames || []), row.Lora?.value].filter(Boolean))] }
+                );
+
+                const addStrength = (kind, initial) => this.addWidget(
+                    "number", widgetKey(kind), roundStrength(initial ?? 1.0), () => sync(),
+                    { min: -10, max: 10, step: 0.1, step2: 0.05, precision: 2 }
+                );
+                row.ModelStrength = addStrength("ModelStrength", saved?.strength_model);
+                row.ClipStrength = addStrength("ClipStrength", saved?.strength_clip);
+
+                row.Position = this.addWidget(
+                    "combo",
+                    widgetKey("Position"),
+                    saved?.position === "After" ? "After" : "Before",
+                    () => sync(),
+                    { values: ["Before", "After"] }
+                );
+
+                row.Remove = this.addWidget(
+                    "button",
+                    widgetKey("Remove"),
+                    null,
+                    () => removeRow(row)
+                );
+
+                // Row controls are frontend-only. Their persistent state is
+                // serialized through loraData / yanpLoraRows,
+                // never as independent backend input fields.
+                for (const widget of Object.values(row)) {
+                    widget.options ??= {};
+                    widget.options.serialize = false;
+                }
+
+                this._yanpLoraRows.push(row);
+                renumberRows();
+
+                if (doSync) sync();
+                app.graph?.setDirtyCanvas?.(true, true);
+            };
+
+            const clearRows = () => {
+                const doomed = new Set();
+                for (const row of this._yanpLoraRows) {
+                    doomed.add(row.Enable);
+                    doomed.add(row.Lora);
+                    doomed.add(row.ModelStrength);
+                    doomed.add(row.ClipStrength);
+                    doomed.add(row.Position);
+                    doomed.add(row.Remove);
+                }
+                this.widgets = (this.widgets || []).filter(widget => !doomed.has(widget));
+                this._yanpLoraRows = [];
+            };
+
+            const restoreState = (state) => {
+                if (!Array.isArray(state)) return;
+
+                clearRows();
+                state.forEach(row => addRow(row, false));
                 sync();
             };
-            const button = this.addWidget("button", "+ Add LoRA", null, () => addRow());
-            (button.options ??= {}).serialize = false;
 
-            // Capture renames on either side, including the *first* input,
-            // independently of the connection lifecycle.
-            this._yanpCaptureLabels = () => {
-                for (let n = 1; n <= MAX; ++n)
-                    for (const side of ["inputs", "outputs"])
-                        if (get(side, n)) recognize(get(side, n), n, side);
-            };
-            this._yanpCaptureLabels();
+            this._yanpRestoreLoraState = restoreState;
+            this._yanpGetLoraState = getState;
+            this._yanpSyncLoraState = writeState;
+
+            // Loras have their own position selector in each row.
+            const addLoraButton = this.addWidget("button", "+ Add LoRA", null, () => addRow());
+            // A button is not an API input. Without this flag some ComfyUI
+            // frontends send "+ Add LoRA" to the Python validator.
+            addLoraButton.options ??= {};
+            addLoraButton.options.serialize = false;
+
             api.fetchApi("/yanp/lora_loader/loras")
-                .then(r => r.json()).then(names => {
+                .then(response => response.json())
+                .then(names => {
                     this._yanpLoraNames = Array.isArray(names) ? names : [];
-                    dirty();
-                }).catch(() => {});
+                    this.setDirtyCanvas?.(true, true);
+                })
+                .catch(() => {
+                    this._yanpLoraNames = [];
+                });
+
+            // The native initial height can reflect all eight backend output slots.
+            requestAnimationFrame(() => {
+                // Do not overwrite a size restored by onConfigure in the meantime.
+                if (!this._yanpLoraConfigured) fitMinimumHeight(true);
+            });
             return result;
         };
 
-        proto.onConnectionsChange = function (...args) {
-            const result = original.connection?.apply(this, args);
-            this._yanpSchedule?.();
+        nodeType.prototype.onConnectionsChange = function () {
+            const result = onConnectionsChange?.apply(this, arguments);
+            this._yanpSchedulePairRefresh?.();
             return result;
         };
-        proto.onDrawForeground = function (...args) {
-            const result = original.draw?.apply(this, args);
-            this._yanpCaptureLabels?.();
-            return result;
-        };
-        proto.onConfigure = function (info, ...rest) {
-            const rows = info?.properties?.yanpLoraRows;
-            const snapshot = Array.isArray(rows) ? rows.map(r => ({ ...r })) : null;
-            const requested = Math.max(1, Math.min(MAX,
+
+        nodeType.prototype.onConfigure = function (info) {
+            // Capture the saved state BEFORE the original configure logic:
+            // widget callbacks invoked during loading can overwrite properties.
+            const savedState = info?.properties?.yanpLoraRows;
+            const snapshot = Array.isArray(savedState)
+                ? savedState.map(row => ({ ...row }))
+                : null;
+
+            const savedPairs = Math.max(1, Math.min(MAX_PAIRS,
                 Number(info?.properties?.yanpLoraPairCount || 1)));
-            this._yanpRestoring = true;
-            this._yanpSetPairs?.(requested);
-            const result = original.configured?.call(this, info, ...rest);
-            // Record IDs by slot name before accepting user-visible renames.
-            for (let n = 1; n <= MAX; ++n)
-                for (const side of ["inputs", "outputs"])
-                    for (const socket of this[side] || [])
-                        if (socket.name === key(n)) socket._yanpPortId = n;
-            const inferred = Math.max(requested,
-                ...(info?.inputs || []).filter(s => s.link != null)
-                    .map(s => Number(/^io_([1-8])$/.exec(s.name || "")?.[1]) || 1),
-                ...(info?.outputs || []).filter(s => s.links?.length)
-                    .map(s => Number(/^io_([1-8])$/.exec(s.name || "")?.[1]) || 1));
-            this._yanpSetPairs?.(inferred);
-            this._yanpRestoring = false;
-            this._yanpCaptureLabels?.();
-            if (snapshot) this._yanpRestoreRows?.(snapshot);
-            this._yanpSchedule?.();
+            // Migrate old polymorphic socket names/types, retaining the row
+            // configuration. Old MODEL/CLIP cables must be rewired as text.
+            for (const side of ["inputs", "outputs"]) {
+                for (const [index, slot] of (info?.[side] || []).entries()) {
+                    if (/^io_[1-8]$/.test(slot.name || "") || slot.type === "*") {
+                        const name = index === 0 ? "text" : `text_${index + 1}`;
+                        slot.name = name;
+                        slot.type = "STRING";
+                        delete slot.label;
+                        delete slot._yanpPortId;
+                    }
+                }
+            }
+            // Restore before LiteGraph reinstates links to dynamic slots.
+            this._yanpRestoringPairs = true;
+            this._yanpSetPairCount?.(savedPairs);
+            const result = onConfigure?.apply(this, arguments);
+            this._yanpLoraConfigured = true;
+            // Older workflows may have the dynamic slots but no property.
+            const inferredPairs = Math.max(
+                1,
+                savedPairs,
+                ...(info?.inputs || []).filter(s => s.link != null).map(s =>
+                    s.name === 'text' ? 1 : (Number(/^text_(\d+)$/.exec(s.name)?.[1]) || 0)
+                ),
+                ...(info?.outputs || []).filter(s => s.links?.length).map(s =>
+                    s.name === 'text' ? 1 : (Number(/^text_(\d+)$/.exec(s.name)?.[1]) || 0)
+                )
+            );
+            this._yanpSetPairCount?.(inferredPairs);
+            this._yanpRestoringPairs = false;
+            // Links can be restored after onConfigure, so reconcile next tick.
+            this._yanpSchedulePairRefresh?.();
+
+            // Restore synchronously. A deferred animation frame could apply an
+            // old snapshot after the user has already changed the node.
+            if (snapshot) {
+                this._yanpRestoreLoraState?.(snapshot);
+            }
+
             return result;
         };
-        proto.onSerialize = function (info, ...args) {
-            this._yanpCaptureLabels?.();
-            this._yanpSyncRows?.();
-            const result = original.serialized?.call(this, info, ...args);
-            delete info.widgets_values;
-            info.properties ??= {};
-            info.properties.yanpLoraRows = this._yanpGetRows?.() ?? [];
-            info.properties.yanpLoraPairCount = this._yanpPairCount ?? 1;
-            const labels = {};
-            for (const side of ["inputs", "outputs"])
-                for (const s of this[side] || []) {
-                    const n = number(s);
-                    if (n && s.label) (labels[key(n)] ??= {})[side] = s.label;
-                }
-            info.properties.yanpLoraLabels = labels;
+
+        nodeType.prototype.onSerialize = function (data) {
+            this._yanpSyncLoraState?.();
+            const result = onSerialize?.apply(this, arguments);
+
+            data.properties ??= {};
+            data.properties.yanpLoraRows = this._yanpGetLoraState?.() ?? [];
+            data.properties.yanpLoraPairCount = this._yanpGetPairCount?.() ?? 1;
+
             return result;
         };
     },
