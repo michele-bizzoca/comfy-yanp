@@ -21,13 +21,14 @@ class _AnyOptional(dict):
 
 
 class EmbeddingLoader:
-    DESCRIPTION = "Adds enabled textual inversion embeddings with individual strengths before or after up to eight input prompts."
+    DESCRIPTION = "Adds enabled textual inversion embeddings with individual strengths before or after up to eight optional input prompts. Unconnected prompts are treated as empty strings."
     MAX_PAIRS = 8
 
     @classmethod
     def INPUT_TYPES(cls):
         optional = {
             'embeddingData': ('STRING', {'default': '[]'}),
+            'prompt': ('STRING', {'forceInput': True}),
         }
 
         for i in range(2, cls.MAX_PAIRS + 1):
@@ -41,10 +42,6 @@ class EmbeddingLoader:
                 'Position': (
                     ['Before', 'After'],
                     {'default': 'Before'}
-                ),
-                'prompt': (
-                    'STRING',
-                    {'forceInput': True}
                 ),
             },
             'optional': optional,
@@ -99,6 +96,8 @@ class EmbeddingLoader:
         def apply(value):
             value = str(value or '').strip()
             parts = [part for part in (before_text, value, after_text) if part]
+            if not parts:
+                return ''
             result = '. '.join(parts)
             result = re.sub(r'\.{2,}', '.', result)
             return result.rstrip().rstrip('.') + '.'
