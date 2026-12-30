@@ -17,7 +17,7 @@ class NaturalSelector:
     CATEGORY = "YANP/Primitives"
 
     def select(self, value):
-        return (float(value),)
+        return (int(value),)
 
 
 NODE_CLASS_MAPPINGS = {
