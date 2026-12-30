@@ -14,7 +14,8 @@ class SmartScale:
     DESCRIPTION = (
         "Resizes an image by factor, Mpx (1 Mpx = 1024 x 1024 pixels of area), or target edge length. Choose a built-in "
         "interpolation method or an installed upscale model. After model upscaling, any final "
-        "resize uses bicubic interpolation. Built-in: Identity returns the original image, "
+        "resize uses bicubic interpolation. Computed target dimensions are rounded up to multiples of 8. "
+        "Built-in: Identity returns the original image, "
         "locking Mode to Factor and Value to 1 in the UI. Zero runs a model at native scale and "
         "is invalid for built-in interpolation."
     )
@@ -78,6 +79,8 @@ class SmartScale:
             factor = self._factor(choice.lower(), value_1, width, height)
             out_width = max(1, round(width * factor))
             out_height = max(1, round(height * factor))
+            out_width = ((out_width + 7) // 8) * 8
+            out_height = ((out_height + 7) // 8) * 8
 
         method = builtin if builtin is not None else "bicubic"
         if builtin is None:
