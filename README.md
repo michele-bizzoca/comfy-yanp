@@ -43,7 +43,7 @@ Restart ComfyUI. Find the nodes and blueprints under **YANP** in the node menu.
 
 The **Natural** node accepts a single non-negative integer and outputs it as an `INT`. The **Non-Negative Real** node accepts a single finite, non-negative floating-point number and returns it as a `FLOAT` rounded to two decimal places. The **Unit Interval** node accepts a single floating-point number from 0 through 1, inclusive, and returns it as a `FLOAT`.
 
-The **Sampler** and **Scheduler** nodes each output one selection from ComfyUI's KSampler options. **Sampler** outputs the selected sampler name, and **Scheduler** outputs the selected scheduler name.
+**Sampler** returns the selected sampler name from ComfyUI’s KSampler options. **Scheduler** returns the selected scheduler name from ComfyUI’s KSampler options.
 
 ### Circuit Control
 
@@ -57,13 +57,13 @@ The **Assert** node evaluates a Boolean condition and raises an error with the c
 
 **Embedding Loader** builds embedding references for use in prompts.
 
-**LoRA Loader** writes comma-separated references in the form `(lora:name:model-strength:clip-strength)`. The `name` field is the LoRA’s file path relative to the `loras` directory, where the `.safetensors` suffix is optional. The last two fields are the model and CLIP strengths. Each enabled row can prepend or append its reference on up to eight text input/output pairs. An unconnected text input is treated as the empty string. The Apply LoRA nodes also accept existing references with the full filename.
+**LoRA Loader** writes comma-separated references in the form `(lora:name:model-strength:clip-strength)`. The `name` field is the LoRA’s file path relative to the `loras` directory, where the `.safetensors` suffix is optional. The last two fields are the model and CLIP strengths. Each enabled row can prepend or append its reference on up to eight text input/output pairs. An unconnected text input is treated as the empty string. Existing references may include the full filename.
 
 - **Apply LoRA (Model)** applies the referenced LoRAs to the input `MODEL` in order, weighting each LoRA’s effect by its model strength, and returns the resulting `MODEL`.
 - **Apply LoRA (CLIP)** applies the referenced LoRAs to the input `CLIP` in order, weighting each LoRA’s effect by its CLIP strength, and returns the resulting `CLIP`.
 - **Apply LoRA (Hook)** attaches native hooks for both strengths to CLIP. Encode with that CLIP and connect the resulting conditioning to the sampler. Apply each LoRA only once in the workflow.
 
-The actualizers process references in order, ignore ordinary prompt text, and return the input unchanged when no references apply.
+Reference processing follows prompt order and skips ordinary text. If no references apply, the input passes through unchanged.
 
 ### Image and Mask Formats
 
@@ -71,7 +71,23 @@ The actualizers process references in order, ignore ordinary prompt text, and re
 
 ### Images and Masks
 
-**Background** creates a canvas for compositing. **CC Alpha Filter** filters connected components in an alpha mask, and **Smart Scale** resizes images using either traditional interpolation or an installed AI upscaling model. **Telea** fills masked image regions using OpenCV. **Mask Auto Crop** crops the image and mask to the smallest rectangle containing all positive mask pixels. **Mask Blur** applies Gaussian blur, and **Mask Grow** expands the mask with a positive distance or shrinks it with a negative one. Both nodes scale their radius or distance with the mask’s shorter side, using 1024 pixels as the reference. **Mask Minimum** and **Mask Maximum** combine masks by taking the minimum or maximum at each pixel. **Mask Majority** classifies pixels into `yes`, `no`, and `maybe` masks by voting. **Apply Contour Mask** overlays a colored mask, and **Apply Foreground Mask** composites a foreground onto a background.
+#### Images
+
+- **Background** creates a black, white, or checkerboard image using explicit dimensions or the size of a reference image.
+- **CC Alpha Filter** removes small connected regions from an alpha mask and preserves the original alpha values in retained regions. Relative to a 1024-pixel short edge, the filter radius scales linearly and the area threshold scales quadratically.
+- **Smart Scale** resizes images using traditional interpolation or an installed AI upscaling model. Set a scale factor, a target area in Mpx, or a target dimension (`Width`, `Height`, `Short`, or `Long`).
+- **Telea** fills masked areas with neighboring image content using OpenCV’s Telea inpainting algorithm.
+
+#### Masks
+
+- **Mask Auto Crop** crops the image and mask to the smallest rectangle enclosing all positive mask pixels across the batch. An empty mask leaves the dimensions unchanged.
+- **Mask Blur** applies a Gaussian blur to a mask. The radius scales with the mask’s shorter side, so a radius of 8 at 1024 pixels becomes 4 at 512 pixels.
+- **Mask Grow** expands a mask for positive distances and shrinks it for negative distances. The distance scales with the mask’s shorter side, using 1024 pixels as the reference.
+- **Mask Minimum** returns one mask containing the lowest value at each pixel across all inputs and batch elements.
+- **Mask Maximum** returns one mask containing the highest value at each pixel across all inputs and batch elements.
+- **Mask Majority** counts values above the threshold as yes votes and all others as no votes. It returns separate `yes`, `no`, and `maybe` masks. A pixel falls into `maybe` when both vote requirements are met or neither is met.
+- **Apply Contour Mask** overlays a colored mask on an image.
+- **Apply Foreground Mask** uses a mask to composite a foreground image onto a background.
 
 ### Anime Blueprints
 
