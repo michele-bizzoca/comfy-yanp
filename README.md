@@ -33,7 +33,7 @@ Restart ComfyUI. Find the nodes and blueprints under **YANP** in the node menu.
 | Images | Background, CC Alpha Filter, Smart Scale, Telea |
 | Loaders | Embedding Loader, LoRA Loader, Apply LoRA (Model), Apply LoRA (CLIP), Apply LoRA (Hook) |
 | Masks | Apply Contour Mask, Apply Foreground Mask, Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
-| Other | Count, Get Format, Output Loopback, Perturb Format, Quick Gallery, Same Format (node and blueprint), Same Ratio, Smart Seed, Stateful Multiline, Upscaler Scale |
+| Other | Count, Get Format, Output Loopback, Perturb Format, Quick Gallery, Same Format (node and blueprint), Smart Seed, Stateful Multiline, Upscaler Scale |
 | Primitives | Assert, Identity, Natural, Non-Negative Real, Sampler, Scheduler, Unit Interval |
 | Text | Concat Strings |
 
@@ -67,7 +67,7 @@ The actualizers process references in order, ignore ordinary prompt text, and re
 
 ### Image and Mask Formats
 
-**Get Format** returns width, height, short side, and long side for an image or mask. With **Ratio** enabled, it reduces the dimensions to their simplest whole-number proportion. **Same Format** checks exact dimensions by default and compares aspect ratios with **Ratio** enabled. The **Same Ratio** blueprint exposes the aspect-ratio check. A disabled check leaves its inputs unevaluated. **Perturb Format** is for choosing aligned dimensions around a target megapixel count.
+**Get Format** returns width, height, short side, and long side for an image or mask. With **Ratio** enabled, it reduces the dimensions to their simplest whole-number proportion. **Same Format** checks exact dimensions by default and compares aspect ratios with **Ratio** enabled. A disabled check leaves its inputs unevaluated. **Perturb Format** is for choosing aligned dimensions around a target megapixel count.
 
 ### Images and Masks
 
