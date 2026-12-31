@@ -87,11 +87,11 @@ Reference processing follows prompt order and skips ordinary text. If no referen
 - **Apply Contour Mask** overlays a colored mask on an image.
 - **Apply Foreground Mask** uses a mask to composite a foreground image onto a background.
 
-### Anime Blueprints
+### Anime
 
 **Anime Lines** extracts a line mask with adjustable expansion. **Anime Fills** uses line detection and masked filling to recover flat color regions.
 
-### Workflow Utilities
+### Other
 
 **Quick Gallery** previews images. **Output Loopback** loads the most recently modified image from an output subfolder. **Smart Seed** helps manage seeds, **Stateful Multiline** stores multiline text, and **Concat Strings** joins text inputs. **Upscaler Scale** exposes the scale factor used by an upscale model.
 
