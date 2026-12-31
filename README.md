@@ -55,7 +55,9 @@ The **Assert** node evaluates a Boolean condition and raises an error with the c
 
 ### Loaders
 
-**Embedding Loader** builds embedding references for use in prompts. **LoRA Loader** writes comma-separated references in the form `(lora:name:model-strength:clip-strength)`. The `name` field is the LoRA’s file path relative to the `loras` directory, where the `.safetensors` suffix is optional. The last two fields are the model and CLIP strengths. Each enabled row can prepend or append its reference on up to eight text input/output pairs. An unconnected text input is treated as the empty string. The Apply LoRA nodes also accept existing references with the full filename.
+**Embedding Loader** builds embedding references for use in prompts.
+
+**LoRA Loader** writes comma-separated references in the form `(lora:name:model-strength:clip-strength)`. The `name` field is the LoRA’s file path relative to the `loras` directory, where the `.safetensors` suffix is optional. The last two fields are the model and CLIP strengths. Each enabled row can prepend or append its reference on up to eight text input/output pairs. An unconnected text input is treated as the empty string. The Apply LoRA nodes also accept existing references with the full filename.
 
 - **Apply LoRA (Model)** applies the referenced LoRAs to the input `MODEL` in order, weighting each LoRA’s effect by its model strength, and returns the resulting `MODEL`.
 - **Apply LoRA (CLIP)** applies the referenced LoRAs to the input `CLIP` in order, weighting each LoRA’s effect by its CLIP strength, and returns the resulting `CLIP`.
