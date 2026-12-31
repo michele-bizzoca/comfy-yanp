@@ -55,7 +55,7 @@ The **Assert** node evaluates a Boolean condition and raises an error with the c
 
 ### Loaders
 
-**LoRA Loader** writes comma-separated references in the form `(lora:filename:model_strength:clip_strength)`. Each enabled row can prepend or append its reference on up to eight text input/output pairs. Include the filename extension. An unconnected text input is treated as empty.
+**LoRA Loader** writes comma-separated references in the form `(lora:name:model-strength:clip-strength)`, where lora is literal, name is the LoRA's basename, and the strengths are two floats modulating model and clip respectively. Each enabled row can prepend or append its reference on up to eight text input/output pairs. Include the filename extension. An unconnected text input is treated as empty.
 
 - **Apply LoRA (Model)** applies the MODEL strengths to a MODEL input.
 - **Apply LoRA (CLIP)** applies the CLIP strengths to a CLIP input.
