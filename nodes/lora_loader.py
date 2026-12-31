@@ -51,7 +51,8 @@ class YANPLoraLoader:
             cw = float(entry.get('strength_clip', 1))
             if not (math.isfinite(mw) and math.isfinite(cw)):
                 raise ValueError(f'Invalid LoRA strengths: {name}')
-            token = f'(lora:{name}:{mw:g}:{cw:g})'
+            reference = name.removesuffix('.safetensors')
+            token = f'(lora:{reference}:{mw:g}:{cw:g})'
             (after if entry.get('position') == 'After' else before).append(token)
 
         def apply(value):

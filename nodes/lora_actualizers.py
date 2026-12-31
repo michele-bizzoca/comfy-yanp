@@ -24,7 +24,7 @@ def parse_loras(text):
     while (start := _START.search(text, end)) is not None:
         token = _TOKEN.match(text, start.start())
         if token is None:
-            raise ValueError(f"Invalid LoRA reference at character {start.start()}: expected (lora:filename:model_strength:clip_strength)")
+            raise ValueError(f"Invalid LoRA reference at character {start.start()}: expected (lora:name:model_strength:clip_strength)")
         name, model_strength, clip_strength = token.groups()
         name = name.strip()
         mw, cw = float(model_strength), float(clip_strength)
@@ -37,7 +37,10 @@ def parse_loras(text):
 
 def load_weights(name):
     from comfy.utils import load_torch_file
-    return load_torch_file(folder_paths.get_full_path_or_raise("loras", name), safe_load=True)
+    path = folder_paths.get_full_path("loras", name)
+    if path is None:
+        path = folder_paths.get_full_path_or_raise("loras", f"{name}.safetensors")
+    return load_torch_file(path, safe_load=True)
 
 
 class LoraModelActualizer:

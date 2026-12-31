@@ -41,7 +41,7 @@ Restart ComfyUI. Find the nodes and blueprints under **YANP** in the node menu.
 
 ### Inputs
 
-The **Natural** node accepts a single non-negative integer and outputs it as an `INT`. The **Non-Negative Real** node accepts a single finite, non-negative number and outputs a `FLOAT` rounded to two decimal places. The **Unit Interval** node accepts a single number from 0 through 1, inclusive, and outputs it as a `FLOAT`.
+The **Natural** node accepts a single non-negative integer and outputs it as an `INT`. The **Non-Negative Real** node accepts a single finite, non-negative floating-point number and returns it as a `FLOAT` rounded to two decimal places. The **Unit Interval** node accepts a single floating-point number from 0 through 1, inclusive, and returns it as a `FLOAT`.
 
 The **Sampler** and **Scheduler** nodes each output one selection from ComfyUI's KSampler options. **Sampler** outputs the selected sampler name, and **Scheduler** outputs the selected scheduler name.
 
@@ -55,10 +55,10 @@ The **Assert** node evaluates a Boolean condition and raises an error with the c
 
 ### Loaders
 
-**LoRA Loader** writes comma-separated references in the form `(lora:name:model-strength:clip-strength)`, where `lora` is literal, `name` is the LoRA file's basename, and `model-strength` and `clip-strength` are the two modulation weights. Each enabled row can prepend or append its reference on up to eight text input/output pairs. An unconnected text input is treated as the empty string.
+**LoRA Loader** writes comma-separated references in the form `(lora:name:model-strength:clip-strength)`, where `lora` is literal, `name` is the LoRA file's name without the `.safetensors` suffix, including any relative subfolder, and `model-strength` and `clip-strength` are the two modulation weights. Each enabled row can prepend or append its reference on up to eight text input/output pairs. An unconnected text input is treated as the empty string. The Apply LoRA nodes also accept existing references with the full filename.
 
-- **Apply LoRA (Model)** applies the MODEL strengths to a MODEL input.
-- **Apply LoRA (CLIP)** applies the CLIP strengths to a CLIP input.
+- **Apply LoRA (Model)** applies the referenced LoRAs to the input `MODEL` in order, weighting each LoRA’s effect by its model strength, and returns the resulting `MODEL`.
+- **Apply LoRA (CLIP)** applies the referenced LoRAs to the input `CLIP` in order, weighting each LoRA’s effect by its CLIP strength, and returns the resulting `CLIP`.
 - **Apply LoRA (Hook)** attaches native hooks for both strengths to CLIP. Encode with that CLIP and connect the resulting conditioning to the sampler. Apply each LoRA only once in the workflow.
 
 The actualizers process references in order, ignore ordinary prompt text, and return the input unchanged when no references apply. **Embedding Loader** builds embedding references for use in prompts.
