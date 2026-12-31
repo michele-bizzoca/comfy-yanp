@@ -71,7 +71,7 @@ The actualizers process references in order, ignore ordinary prompt text, and re
 
 ### Images and Masks
 
-**Background** creates a canvas for compositing. **CC Alpha Filter** filters connected components in an alpha mask, and **Smart Scale** resizes images using either traditional interpolation or an installed AI upscaling model. **Telea** fills masked image regions using OpenCV. Comfy YANP provides **Mask Auto Crop**, **Mask Blur**, and **Mask Grow** for cropping, blurring, and expanding masks. **Mask Minimum**, **Mask Maximum**, and **Mask Majority** combine masks. **Apply Contour Mask** overlays a colored mask, and **Apply Foreground Mask** composites a foreground onto a background.
+**Background** creates a canvas for compositing. **CC Alpha Filter** filters connected components in an alpha mask, and **Smart Scale** resizes images using either traditional interpolation or an installed AI upscaling model. **Telea** fills masked image regions using OpenCV. **Mask Auto Crop** crops the image and mask to the smallest rectangle containing all positive mask pixels. **Mask Blur** applies Gaussian blur, and **Mask Grow** expands the mask with a positive distance or shrinks it with a negative one. Both nodes scale their radius or distance with the mask’s shorter side, using 1024 pixels as the reference. **Mask Minimum** and **Mask Maximum** combine masks by taking the minimum or maximum at each pixel. **Mask Majority** classifies pixels into `yes`, `no`, and `maybe` masks by voting. **Apply Contour Mask** overlays a colored mask, and **Apply Foreground Mask** composites a foreground onto a background.
 
 ### Anime Blueprints
 
