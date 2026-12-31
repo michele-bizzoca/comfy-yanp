@@ -67,7 +67,7 @@ The actualizers process references in order, ignore ordinary prompt text, and re
 
 ### Image and Mask Formats
 
-**Get Format** returns width, height, short side, and long side for an image or mask. With **Ratio** enabled, it reduces the dimensions to their simplest whole-number proportion. **Same Format** checks exact dimensions by default and compares aspect ratios with **Ratio** enabled. A disabled check leaves its inputs unevaluated. **Perturb Format** returns aligned dimensions whose pixel count strictly exceeds the target. Within the per-side tolerance, it chooses the closest aspect ratio to the input, breaking ties in favor of fewer pixels.
+**Get Format** returns width, height, short side, and long side for an image or mask. With **Ratio** enabled, it reduces the dimensions to their simplest whole-number proportion. **Same Format** checks exact dimensions by default and compares aspect ratios with **Ratio** enabled. A disabled check leaves its inputs unevaluated. **Perturb Format** returns aligned dimensions whose pixel count strictly exceeds the target. Within tolerance, it chooses the closest aspect ratio to the input, breaking ties in favor of fewer pixels.
 
 ### Images and Masks
 
