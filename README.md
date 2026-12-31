@@ -65,20 +65,18 @@ The **Assert** node evaluates a Boolean condition and raises an error with the c
 
 Reference processing follows prompt order and skips ordinary text. If no references apply, the input passes through unchanged.
 
-### Image and Mask Formats
+### Formats
 
 **Get Format** returns width, height, short side, and long side for an image or mask. With **Ratio** enabled, it reduces the dimensions to their simplest whole-number proportion. **Same Format** checks exact dimensions by default and compares aspect ratios with **Ratio** enabled. A disabled check leaves its inputs unevaluated. **Perturb Format** returns aligned dimensions whose pixel count strictly exceeds the target. Within tolerance, it chooses the closest aspect ratio to the input, breaking ties in favor of fewer pixels.
 
-### Images and Masks
-
-#### Images
+### Images
 
 - **Background** creates a black, white, or checkerboard image using explicit dimensions or the size of a reference image.
 - **CC Alpha Filter** removes small connected regions from an alpha mask and preserves the original alpha values in retained regions. Relative to a 1024-pixel short edge, the filter radius scales linearly and the area threshold scales quadratically.
 - **Smart Scale** resizes images using traditional interpolation or an installed AI upscaling model. Set a scale factor, a target area in Mpx, or a target dimension (`Width`, `Height`, `Short`, or `Long`).
 - **Telea** fills masked areas with neighboring image content using OpenCV’s Telea inpainting algorithm.
 
-#### Masks
+### Masks
 
 - **Mask Auto Crop** crops the image and mask to the smallest rectangle enclosing all positive mask pixels across the batch. An empty mask leaves the dimensions unchanged.
 - **Mask Blur** applies a Gaussian blur to a mask. The radius scales with the mask’s shorter side, so a radius of 8 at 1024 pixels becomes 4 at 512 pixels.
