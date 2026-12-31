@@ -10,7 +10,7 @@ Some of the key ideas include shallow embedding of LoRA references with separate
 
 ## Installation
 
-From your ComfyUI installation, change into `custom_nodes` and clone the repository.
+From the root of your ComfyUI installation, change directory into `custom_nodes`, then clone the repository.
 
 ```bash
 cd custom_nodes
@@ -31,7 +31,7 @@ Restart ComfyUI. Find the nodes and blueprints under **YANP** in the node menu.
 | Anime | Anime Fills, Anime Lines |
 | Circuits | Blocker, Latch, Multiplexer, Switch |
 | Images | Background, CC Alpha Filter, Smart Scale, Telea |
-| Loaders | Embedding Loader, LoRA Loader, LoRA Model Actualizer, LoRA CLIP Actualizer, LoRA Hook Actualizer |
+| Loaders | Embedding Loader, LoRA Loader, Apply LoRA (Model), Apply LoRA (CLIP), Apply LoRA (Hook) |
 | Masks | Apply Contour Mask, Apply Foreground Mask, Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
 | Other | Count, Get Format, Output Loopback, Perturb Format, Quick Gallery, Same Format (node and blueprint), Same Ratio, Smart Seed, Stateful Multiline, Upscaler Scale |
 | Primitives | Assert, Identity, Natural, Non-Negative Real, Sampler, Scheduler, Unit Interval |
@@ -39,21 +39,27 @@ Restart ComfyUI. Find the nodes and blueprints under **YANP** in the node menu.
 
 ## Behavior
 
-### Numerical Inputs
+### Inputs
 
-**Natural** accepts integers from zero upward. **Non-Negative Real** accepts non-negative decimal values. **Unit Interval** accepts decimal values from 0 to 1, inclusive.
+The **Natural** node accepts a single non-negative integer and outputs it as an `INT`. The **Non-Negative Real** node accepts a single finite, non-negative number and outputs a `FLOAT` rounded to two decimal places. The **Unit Interval** node accepts a single number from 0 through 1, inclusive, and outputs it as a `FLOAT`.
 
-### Workflow Control
+The **Sampler** and **Scheduler** nodes each output one selection from ComfyUI's KSampler options. **Sampler** outputs the selected sampler name, and **Scheduler** outputs the selected scheduler name.
 
-**Switch**, **Multiplexer**, **Blocker**, and **Latch** handle routing, blocking, and holding values. **Assert** checks a condition and **Identity** passes its input through. **Sampler** and **Scheduler** expose ComfyUI's available choices as workflow inputs.
+### Circuit Control
+
+The **Switch** node passes its input when connected. When disconnected, it skips evaluation of the input branch and returns a disconnected-value marker. The **Multiplexer** node selects one of up to sixteen inputs by a zero-based index and evaluates only the selected branch. The **Blocker** node passes its input when enabled. When disabled, it skips evaluation of the input branch and blocks downstream execution. The **Latch** node passes and stores its input when enabled. When disabled, it returns the last stored value, or `None` if it has no stored value.
+
+### Programming Constructs
+
+The **Assert** node evaluates a Boolean condition and raises an error with the configured message if the condition is false. The **Identity** node passes its input through unchanged. The **Count** node returns the length of a list or the size of the first dimension of a tensor as an integer.
 
 ### Loaders
 
 **LoRA Loader** writes comma-separated references in the form `(lora:filename:model_strength:clip_strength)`. Each enabled row can prepend or append its reference on up to eight text input/output pairs. Include the filename extension. An unconnected text input is treated as empty.
 
-- **LoRA Model Actualizer** applies the MODEL strengths to a MODEL input.
-- **LoRA CLIP Actualizer** applies the CLIP strengths to a CLIP input.
-- **LoRA Hook Actualizer** attaches native hooks for both strengths to CLIP. Encode with that CLIP and connect the resulting conditioning to the sampler. Apply each LoRA only once in the workflow.
+- **Apply LoRA (Model)** applies the MODEL strengths to a MODEL input.
+- **Apply LoRA (CLIP)** applies the CLIP strengths to a CLIP input.
+- **Apply LoRA (Hook)** attaches native hooks for both strengths to CLIP. Encode with that CLIP and connect the resulting conditioning to the sampler. Apply each LoRA only once in the workflow.
 
 The actualizers process references in order, ignore ordinary prompt text, and return the input unchanged when no references apply. **Embedding Loader** builds embedding references for use in prompts.
 
@@ -71,7 +77,7 @@ The actualizers process references in order, ignore ordinary prompt text, and re
 
 ### Workflow Utilities
 
-**Count** returns the length of a list or the size of the first dimension of a tensor. **Quick Gallery** previews images. **Output Loopback** loads the most recently modified image from an output subfolder. **Smart Seed** helps manage seeds, **Stateful Multiline** stores multiline text, and **Concat Strings** joins text inputs. **Upscaler Scale** exposes the scale factor used by an upscale model.
+**Quick Gallery** previews images. **Output Loopback** loads the most recently modified image from an output subfolder. **Smart Seed** helps manage seeds, **Stateful Multiline** stores multiline text, and **Concat Strings** joins text inputs. **Upscaler Scale** exposes the scale factor used by an upscale model.
 
 ## External Dependencies
 

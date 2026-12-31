@@ -110,7 +110,7 @@ NODE_CLASS_MAPPINGS = {
     "YANPLoraHookActualizer": LoraHookActualizer,
 }
 NODE_DISPLAY_NAME_MAPPINGS = {
-    "YANPLoraModelActualizer": "LoRA Model Actualizer",
-    "YANPLoraClipActualizer": "LoRA CLIP Actualizer",
-    "YANPLoraHookActualizer": "LoRA Hook Actualizer",
+    "YANPLoraModelActualizer": "Apply LoRA (Model)",
+    "YANPLoraClipActualizer": "Apply LoRA (CLIP)",
+    "YANPLoraHookActualizer": "Apply LoRA (Hook)",
 }
