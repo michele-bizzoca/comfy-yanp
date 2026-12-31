@@ -4,80 +4,92 @@
 
 A collection of custom nodes and reusable subgraphs for ComfyUI, designed to simplify workflow logic, image processing, mask manipulation and everyday tasks.
 
+## Key Ideas
+
+Some of the key ideas include shallow embedding of LoRA references with separate actualization, lazy checks for image and mask dimensions, and reusable blueprints for extracting line art and flat colors.
+
 ## Installation
 
-Clone this repository into your ComfyUI `custom_nodes` directory:
+From your ComfyUI installation, change into `custom_nodes` and clone the repository.
 
 ```bash
+cd custom_nodes
 git clone https://github.com/michele-bizzoca/comfy-yanp.git
 ```
 
-Restart ComfyUI. Nodes and subgraphs are available under the **YANP** category.
+Restart ComfyUI. Find the nodes and blueprints under **YANP** in the node menu.
 
 ## Requirements
 
-- ComfyUI ≥ 0.21.0
-- ComfyUI Frontend ≥ 1.43.18
+- ComfyUI 0.21.0 or later
+- ComfyUI Frontend 1.43.18 or later
 
-## Custom nodes
+## Nodes & Blueprints
 
-| Category | Nodes |
+| Category | Nodes & Blueprints |
 |---|---|
-| **Primitives** | Assert, Identity, Natural, Non-Negative Real, Unit Interval, Sampler, Scheduler |
-| **Circuits** | Blocker, Latch, Multiplexer, Switch |
-| **Images** | Background, CC Alpha Filter, Smart Scale |
-| **Masks** | Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
-| **Loaders** | Embedding Loader, LoRA Loader, LoRA Model Actualizer, LoRA CLIP Actualizer, LoRA Hook Actualizer |
-| **Text** | Concat Strings |
-| **Other** | Smart Seed, Stateful Multiline, Upscaler Scale |
+| Anime | Anime Fills, Anime Lines |
+| Circuits | Blocker, Latch, Multiplexer, Switch |
+| Images | Background, CC Alpha Filter, Smart Scale, Telea |
+| Loaders | Embedding Loader, LoRA Loader, LoRA Model Actualizer, LoRA CLIP Actualizer, LoRA Hook Actualizer |
+| Masks | Apply Contour Mask, Apply Foreground Mask, Mask Auto Crop, Mask Blur, Mask Grow, Mask Majority, Mask Maximum, Mask Minimum |
+| Other | Count, Get Format, Output Loopback, Perturb Format, Quick Gallery, Same Format (node and blueprint), Same Ratio, Smart Seed, Stateful Multiline, Upscaler Scale |
+| Primitives | Assert, Identity, Natural, Non-Negative Real, Sampler, Scheduler, Unit Interval |
+| Text | Concat Strings |
 
-### LoRA Loader (conditioning-hooks branch)
+## Behavior
 
-The LoRA Loader now produces text only; it does not load LoRA weights or modify MODEL or CLIP. Enable rows and select Before/After per row. Each enabled row emits `(lora:filename:model_strength:clip_strength)`, including the filename extension, and references are comma-separated. An unconnected text input is treated as empty. Up to eight independent text input/output pairs are available, with the same LoRA list applied to each. Existing MODEL/CLIP links must be rewired; these references are intended for a dedicated downstream consumer, not ordinary CLIP encoding.
+### Numerical Inputs
 
-The three actualizers read the same text in order and ignore ordinary prompt text:
+**Natural** accepts integers from zero upward. **Non-Negative Real** accepts non-negative decimal values. **Unit Interval** accepts decimal values from 0 to 1, inclusive.
 
-- **LoRA Model Actualizer**: MODEL + text → MODEL, applying only model strengths.
-- **LoRA CLIP Actualizer**: CLIP + text → CLIP, applying only CLIP strengths.
-- **LoRA Hook Actualizer**: CLIP + text → CLIP, using native LoRA hooks for both strengths. Text Encode automatically attaches the MODEL hooks to its conditioning; connect that conditioning to the sampler. Do not separately apply the same LoRAs to the MODEL.
+### Workflow Control
 
-If no applicable LoRA is present, the input is returned unchanged. These nodes consume configuration strings; they do not strip LoRA references from a text prompt.
+**Switch**, **Multiplexer**, **Blocker**, and **Latch** handle routing, blocking, and holding values. **Assert** checks a condition and **Identity** passes its input through. **Sampler** and **Scheduler** expose ComfyUI's available choices as workflow inputs.
 
-## Subgraphs
+### Loaders
 
-| Name | Purpose |
-|---|---|
-| **Anime Lines** | Extract anime line masks with adjustable expansion. |
-| **Anime Fills** | Extract flat color regions by removing line art. |
-| **Apply Contour Mask** | Overlay masked regions with a selected color. |
-| **Apply Foreground Mask** | Composite a foreground onto a selected background. |
-| **Same Ratio** | Check that two images or masks have the same aspect ratio. |
-| **Same Format** | Check that two images or masks have identical width and height when enabled. |
+**LoRA Loader** writes comma-separated references in the form `(lora:filename:model_strength:clip_strength)`. Each enabled row can prepend or append its reference on up to eight text input/output pairs. Include the filename extension. An unconnected text input is treated as empty.
 
-## External dependencies
+- **LoRA Model Actualizer** applies the MODEL strengths to a MODEL input.
+- **LoRA CLIP Actualizer** applies the CLIP strengths to a CLIP input.
+- **LoRA Hook Actualizer** attaches native hooks for both strengths to CLIP. Encode with that CLIP and connect the resulting conditioning to the sampler. Apply each LoRA only once in the workflow.
 
-Some nodes rely on the following ComfyUI extensions:
+The actualizers process references in order, ignore ordinary prompt text, and return the input unchanged when no references apply. **Embedding Loader** builds embedding references for use in prompts.
 
-| Extension | Required by |
-|---|---|
-| ComfyUI ControlNet Aux | Anime Lines, Anime Fills |
-| ComfyUI Inpaint Nodes | Anime Fills |
-| ComfyUI Image Filters | Anime Fills |
+### Image and Mask Formats
 
-## Tested revisions
+**Get Format** returns width, height, short side, and long side for an image or mask. With **Ratio** enabled, it reduces the dimensions to their simplest whole-number proportion. **Same Format** checks exact dimensions by default and compares aspect ratios with **Ratio** enabled. The **Same Ratio** blueprint exposes the aspect-ratio check. A disabled check leaves its inputs unevaluated. **Perturb Format** is for choosing aligned dimensions around a target megapixel count.
 
-For reproducibility, the reference Git commits of the external dependencies are:
+### Images and Masks
 
-| Extension | Commit SHA |
-|---|---|
-| ControlNet Aux | `c2655d2970d810d8a3d71deed204cdf416b66132` |
-| Inpaint Nodes | `5b7681746fe19e563113d27366ba85236bc1ba5b` |
-| Image Filters | `d507c033dabe7113a4c64e4dbc384f3c8679af8e` |
+**Background** creates a canvas for compositing. **CC Alpha Filter** filters connected components in an alpha mask, and **Smart Scale** resizes images. **Telea** fills masked image regions using OpenCV. The mask nodes cover cropping, blurring, growing, and combining masks. **Apply Contour Mask** overlays a colored mask, and **Apply Foreground Mask** composites a foreground onto a background.
 
-## Project status
+### Anime Blueprints
+
+**Anime Lines** extracts a line mask with adjustable expansion. **Anime Fills** uses line detection and masked filling to recover flat color regions.
+
+### Workflow Utilities
+
+**Count** returns the length of a list or the size of the first dimension of a tensor. **Quick Gallery** previews images. **Output Loopback** loads the most recently modified image from an output subfolder. **Smart Seed** helps manage seeds, **Stateful Multiline** stores multiline text, and **Concat Strings** joins text inputs. **Upscaler Scale** exposes the scale factor used by an upscale model.
+
+## External Dependencies
+
+### Python Dependencies
+
+The extension uses PyTorch, NumPy, Pillow, and aiohttp from the ComfyUI Python environment. OpenCV (`cv2`) is also required to execute **Telea**, directly or through **Anime Fills**.
+
+### ComfyUI Dependencies
+
+| Extension | Reference SHA | Required By |
+|---|---|---|
+| ComfyUI ControlNet Aux | `c2655d2970d810d8a3d71deed204cdf416b66132` | Anime Lines, Anime Fills |
+| ComfyUI Image Filters | `d507c033dabe7113a4c64e4dbc384f3c8679af8e` | Anime Fills |
+
+## Project Status
 
 Comfy YANP is an evolving collection of tools. Feedback and contributions are welcome.
 
 ## License
 
-MIT — Copyright © 2026 Michele Bizzoca.
+[MIT](LICENSE). Copyright © 2026 Michele Bizzoca.
