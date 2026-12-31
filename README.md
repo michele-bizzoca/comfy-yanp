@@ -71,7 +71,7 @@ The actualizers process references in order, ignore ordinary prompt text, and re
 
 ### Images and Masks
 
-**Background** creates a canvas for compositing. **CC Alpha Filter** filters connected components in an alpha mask, and **Smart Scale** resizes images. **Telea** fills masked image regions using OpenCV. The mask nodes cover cropping, blurring, growing, and combining masks. **Apply Contour Mask** overlays a colored mask, and **Apply Foreground Mask** composites a foreground onto a background.
+**Background** creates a canvas for compositing. **CC Alpha Filter** filters connected components in an alpha mask, and **Smart Scale** resizes images using either traditional interpolation or an installed AI upscaling model. **Telea** fills masked image regions using OpenCV. The mask nodes cover cropping, blurring, growing, and combining masks. **Apply Contour Mask** overlays a colored mask, and **Apply Foreground Mask** composites a foreground onto a background.
 
 ### Anime Blueprints
 
